@@ -28,7 +28,7 @@ A.card=(ic,t,en,p,extra)=>`<div class="card">${ic?`<div class="ic">${ic}</div>`:
   A.table=(rows,cls)=>`<div class="tbl"><table class="compare ${cls||''}">${rows.map((r,i)=>'<tr>'+r.map(c=>i===0?`<th>${c}</th>`:`<td>${c}</td>`).join('')+'</tr>').join('')}</table></div>`;
   A.esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
-  let LGN=0;const LOGOF=()=>{const id='lg'+(++LGN);return '<svg viewBox="0 0 40 40"><defs><linearGradient id="'+id+'" x1="0" x2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset=".5" stop-color="#a855f7"/><stop offset="1" stop-color="#ec4899"/></linearGradient></defs><g fill="none" stroke="url(#'+id+')" stroke-width="2.2"><ellipse cx="20" cy="20" rx="17" ry="6.5"/><ellipse cx="20" cy="20" rx="17" ry="6.5" transform="rotate(60 20 20)"/><ellipse cx="20" cy="20" rx="17" ry="6.5" transform="rotate(-60 20 20)"/></g><circle cx="20" cy="20" r="3.6" fill="#ec4899"/></svg>';};
+  let LGN=0;const LOGOF=()=>'<span class="lg-mark"><img class="lg-l" src="assets/logo-mark.png" alt="" width="40" height="40"><img class="lg-d" src="assets/logo-mark-dark.png" alt="" width="40" height="40"></span>';
   A.shell=function(){
     const C=A.C;
     document.documentElement.lang=A.LANG;document.documentElement.dir=C.dir;
