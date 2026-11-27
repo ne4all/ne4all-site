@@ -1077,3 +1077,9 @@ figure.cph.org-art svg{width:100%;height:100%;display:block}
 [data-theme=dark] .lg-mark .lg-l{display:none}
 [data-theme=dark] .lg-mark .lg-d{display:block}
 .side-logo .lg-mark{width:44px;height:44px;flex-basis:44px}
+/* home scale: standalone illustrations, no circle */
+.scale .scpic{display:block;margin:0 auto 6px;filter:drop-shadow(0 2px 3px rgba(15,23,42,.18))}
+[data-theme=dark] .scale .scpic{filter:drop-shadow(0 2px 6px rgba(0,0,0,.5))}
+.scale>div{display:flex;flex-direction:column;align-items:center;justify-content:flex-end}
+.scale{align-items:flex-end}
+.scale .arr{align-self:center;margin-bottom:22px}
