@@ -72,7 +72,7 @@ A.rad3d=function(container,K){
  {const g=new T.Group();const tank=new T.Mesh(new T.BoxGeometry(0.42,1.1,0.95),new T.MeshStandardMaterial({color:0xcfe8ff,transparent:true,opacity:0.22,roughness:0.05,metalness:0.1,depthWrite:false}));tank.position.y=0.6;g.add(tank);const w=new T.Mesh(new T.BoxGeometry(0.39,0.95,0.92),new T.MeshStandardMaterial({color:0x2f86d6,transparent:true,opacity:0.5,roughness:0.1,metalness:0.1,depthWrite:false}));w.position.y=0.53;g.add(w);const fr=new T.Mesh(new T.BoxGeometry(0.46,0.05,1.0),dark);fr.position.y=0.03;g.add(fr);const top=fr.clone();top.position.y=1.16;g.add(top);SHG.water=g;}
  {const g=new T.Group();const cm=new T.MeshStandardMaterial({color:0xbfc2c4,map:A.tex.concrete(),roughness:0.95});for(let r=0;r<6;r++)for(let c=0;c<3;c++){const off=r%2?0.2:0;const z=-0.6+off+c*0.41;if(z>0.62)continue;const b=new T.Mesh(new T.BoxGeometry(0.2,0.2,0.4),cm);b.position.set(0,0.1+r*0.205,z);b.castShadow=true;b.receiveShadow=true;g.add(b);}SHG.con=g;}
  Object.values(SHG).forEach(g=>{g.position.set(0.9,0,0);g.visible=false;g.traverse(o=>{if(o.isMesh)o.castShadow=true;});S.add(g);});
- const shLab=st.label('',[0.9,1.75,0],'sh');
+ const shLab=st.label('',[0.9,1.42,0.55],'sh');const BW={paper:0.004,al:0.012,pb:0.1,water:0.46,con:0.2};
  // human figure (lab worker) facing the source (-x)
  const skin=new T.MeshStandardMaterial({color:0xc99272,roughness:0.6});
  const coat=new T.MeshStandardMaterial({color:0xf4f5f7,roughness:0.75});
@@ -106,22 +106,23 @@ A.rad3d=function(container,K){
  const hitBox=new T.Mesh(new T.BoxGeometry(0.8,2,0.8),new T.MeshBasicMaterial({visible:false}));hitBox.position.y=1;person.add(hitBox);
  st.canvas.addEventListener('pointerdown',e=>{const r=st.canvas.getBoundingClientRect();mouse.set(((e.clientX-r.left)/r.width)*2-1,-((e.clientY-r.top)/r.height)*2+1);ray.setFromCamera(mouse,st.camera);if(ray.intersectObject(hitBox,false).length)dragging=true;});
  // particles
- const N=420,pg=new T.BufferGeometry(),pos=new Float32Array(N*3);pg.setAttribute('position',new T.BufferAttribute(pos,3));
- const pMat=new T.PointsMaterial({color:0x818cf8,size:0.07,map:A.tex.glow(),transparent:true,depthWrite:false,blending:T.AdditiveBlending});const pts=new T.Points(pg,pMat);pts.frustumCulled=false;S.add(pts);
- const Pp=[];for(let i=0;i<N;i++)Pp.push({x:0,y:-10,z:0,vx:0,vy:0,vz:0,alive:false,passed:false});
+ const N=640,pg=new T.BufferGeometry(),pos=new Float32Array(N*3),cols=new Float32Array(N*3);pg.setAttribute('position',new T.BufferAttribute(pos,3));pg.setAttribute('color',new T.BufferAttribute(cols,3));const scCol=new T.Color(0xf97316),PCOL={alpha:'#ec4899',beta:'#a855f7',gamma:'#4f46e5',neutron:'#0891b2'};
+ const dc=document.createElement('canvas');dc.width=dc.height=32;{const x=dc.getContext('2d');x.fillStyle='rgba(20,20,30,.55)';x.beginPath();x.arc(16,16,14,0,7);x.fill();x.fillStyle='#fff';x.beginPath();x.arc(16,16,11,0,7);x.fill();}
+ const PR=Math.min(2,window.devicePixelRatio||1),pMat=new T.PointsMaterial({color:0xffffff,vertexColors:true,size:7*PR,sizeAttenuation:false,map:new T.CanvasTexture(dc),transparent:true,alphaTest:0.1,depthWrite:false});const pts=new T.Points(pg,pMat);pts.frustumCulled=false;S.add(pts);
+ const Pp=[];for(let i=0;i<N;i++)Pp.push({x:0,y:-10,z:0,vx:0,vy:0,vz:0,alive:false,passed:false,sc:false});
  const col=new T.Color();
  function update(dt,r,lvCol){
-  const Sx=K.S;col.set(K.COL[Sx.type]);pMat.color.copy(col);sGlow.material.color.copy(col);sL.color.copy(col);capsule.material.emissive.copy(col);
-  Object.keys(SHG).forEach(k=>SHG[k].visible=Sx.shield===k);shLab.show=Sx.shield!=='none';if(shLab.show)shLab.d.textContent=R.shields[Sx.shield];
+  const Sx=K.S;col.set(PCOL[Sx.type]);sGlow.material.color.copy(col);sL.color.copy(col);capsule.material.emissive.copy(col);
+  Object.keys(SHG).forEach(k=>SHG[k].visible=Sx.shield===k);shLab.show=Sx.shield!=='none';let FX=0.9,HW=0;if(shLab.show){const k=Sx.shield,th=Sx.th[k],scl=Math.min(6,Math.max(0.15,th/K.MAT[k].vis));SHG[k].scale.x=scl;HW=BW[k]*scl/2;FX=0.9-HW;shLab.d.textContent=R.shields[k]+' · '+(th<1?(th*10).toFixed(th<0.1?2:1).replace(/\.?0+$/,'')+' mm':(th<10?th.toFixed(1).replace(/\.0$/,''):Math.round(th))+' cm');}
   const px=d2x(Sx.d);person.position.set(px,0,0);pLab.pos.set(px,2.6,0);
   ringMat.color.set(lvCol);badgeMat.emissive.set(lvCol);
-  const tr=K.TR[Sx.type][Sx.shield],aX=d2x(0.06),bX=d2x(3),sp=(Sx.type==='alpha'?2.4:8)*dt;let spawn=Sx.type==='alpha'?3:6;
-  for(let i=0;i<N;i++){const p=Pp[i];if(!p.alive){if(spawn>0){spawn--;const a=(Math.random()-.5)*1.0,b=(Math.random()-.5)*0.9;p.x=0.22;p.y=1.05;p.z=0;p.vx=Math.cos(a)*Math.cos(b);p.vy=Math.sin(b)*0.6;p.vz=Math.sin(a);p.alive=true;p.passed=false;}else{pos[i*3+1]=-50;continue;}}
+  const tr=K.T0(),ps=K.PS(),aX=d2x(0.06),bX=d2x(3),sp=(Sx.type==='alpha'?2.4:8)*dt;let spawn=Sx.type==='alpha'?3:9;
+  for(let i=0;i<N;i++){const p=Pp[i];if(!p.alive){if(spawn>0){spawn--;p.x=0.22;p.y=1.05;p.z=0;p.alive=true;p.passed=false;p.sc=false;if(Math.random()<0.78){const a=(Math.random()-.5)*0.85,b=(Math.random()-.5)*0.5;p.vx=Math.cos(a)*Math.cos(b);p.vy=Math.sin(b)*0.6;p.vz=Math.sin(a);}else{const u=Math.random()*2-1,f=Math.random()*6.283,q=Math.sqrt(1-u*u);p.vx=q*Math.cos(f);p.vy=u*0.6;p.vz=q*Math.sin(f);}}else{pos[i*3+1]=-50;continue;}}
    p.x+=p.vx*sp;p.y+=p.vy*sp;p.z+=p.vz*sp;
-   if(!p.passed&&p.x>=0.9){p.passed=true;if(Sx.shield!=='none'&&Math.random()>tr)p.alive=false;}
-   if(Sx.type==='alpha'&&p.x>aX)p.alive=false;if(Sx.type==='beta'&&p.x>bX&&Math.random()<0.15)p.alive=false;if(p.x>20||Math.abs(p.z)>5.5||p.y<0||p.y>4.4)p.alive=false;
+   if(!p.passed&&p.x>=FX&&Math.abs(p.z)<0.5&&p.y<1.25){p.passed=true;if(Sx.shield!=='none'&&Math.random()>tr){if(Math.random()<ps){const u=Math.random()*2-1,f=Math.random()*6.283,q=Math.sqrt(1-u*u),v=0.6;p.x=FX+Math.random()*2*HW;p.vx=q*Math.cos(f)*v;p.vy=u*0.5*v;p.vz=q*Math.sin(f)*v;p.sc=true;}else p.alive=false;}}
+   if(Sx.type==='alpha'&&p.x>aX)p.alive=false;if(Sx.type==='beta'&&p.x>bX&&Math.random()<0.15)p.alive=false;if(p.x>20||p.x<-4.9||Math.abs(p.z)>5.5||p.y<0||p.y>4.4)p.alive=false;const cc=p.sc?scCol:col;cols[i*3]=cc.r;cols[i*3+1]=cc.g;cols[i*3+2]=cc.b;
    pos[i*3]=p.x;pos[i*3+1]=p.alive?p.y:-50;pos[i*3+2]=p.z;}
-  pg.attributes.position.needsUpdate=true;pMat.size=Sx.type==='alpha'?0.11:0.07;
+  pg.attributes.position.needsUpdate=true;pg.attributes.color.needsUpdate=true;pMat.size=(Sx.type==='alpha'?9:7)*PR;
   st.render();
  }
  return {update,dispose:st.dispose};
