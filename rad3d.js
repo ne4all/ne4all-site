@@ -108,7 +108,7 @@ A.rad3d=function(container,K){
  // particles
  const N=640,pg=new T.BufferGeometry(),pos=new Float32Array(N*3),cols=new Float32Array(N*3);pg.setAttribute('position',new T.BufferAttribute(pos,3));pg.setAttribute('color',new T.BufferAttribute(cols,3));const scCol=new T.Color(0xf97316),PCOL={alpha:'#ec4899',beta:'#a855f7',gamma:'#4f46e5',neutron:'#0891b2'};
  const dc=document.createElement('canvas');dc.width=dc.height=32;{const x=dc.getContext('2d');x.fillStyle='rgba(20,20,30,.55)';x.beginPath();x.arc(16,16,14,0,7);x.fill();x.fillStyle='#fff';x.beginPath();x.arc(16,16,11,0,7);x.fill();}
- const PR=Math.min(2,window.devicePixelRatio||1),pMat=new T.PointsMaterial({color:0xffffff,vertexColors:true,size:7*PR,sizeAttenuation:false,map:new T.CanvasTexture(dc),transparent:true,alphaTest:0.1,depthWrite:false});const pts=new T.Points(pg,pMat);pts.frustumCulled=false;S.add(pts);
+ const PR=Math.min(2,window.devicePixelRatio||1),pMat=new T.PointsMaterial({color:0xffffff,vertexColors:true,size:4.5,sizeAttenuation:false,map:new T.CanvasTexture(dc),transparent:true,alphaTest:0.1,depthWrite:false});const pts=new T.Points(pg,pMat);pts.frustumCulled=false;S.add(pts);
  const Pp=[];for(let i=0;i<N;i++)Pp.push({x:0,y:-10,z:0,vx:0,vy:0,vz:0,alive:false,passed:false,sc:false});
  const col=new T.Color();
  function update(dt,r,lvCol){
@@ -122,7 +122,7 @@ A.rad3d=function(container,K){
    if(!p.passed&&p.x>=FX&&Math.abs(p.z)<0.5&&p.y<1.25){p.passed=true;if(Sx.shield!=='none'&&Math.random()>tr){if(Math.random()<ps){const u=Math.random()*2-1,f=Math.random()*6.283,q=Math.sqrt(1-u*u),v=0.6;p.x=FX+Math.random()*2*HW;p.vx=q*Math.cos(f)*v;p.vy=u*0.5*v;p.vz=q*Math.sin(f)*v;p.sc=true;}else p.alive=false;}}
    if(Sx.type==='alpha'&&p.x>aX)p.alive=false;if(Sx.type==='beta'&&p.x>bX&&Math.random()<0.15)p.alive=false;if(p.x>20||p.x<-4.9||Math.abs(p.z)>5.5||p.y<0||p.y>4.4)p.alive=false;const cc=p.sc?scCol:col;cols[i*3]=cc.r;cols[i*3+1]=cc.g;cols[i*3+2]=cc.b;
    pos[i*3]=p.x;pos[i*3+1]=p.alive?p.y:-50;pos[i*3+2]=p.z;}
-  pg.attributes.position.needsUpdate=true;pg.attributes.color.needsUpdate=true;pMat.size=(Sx.type==='alpha'?9:7)*PR;
+  pg.attributes.position.needsUpdate=true;pg.attributes.color.needsUpdate=true;pMat.size=Sx.type==='alpha'?5.5:4.5;
   st.render();
  }
  return {update,dispose:st.dispose};
