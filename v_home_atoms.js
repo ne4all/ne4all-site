@@ -13,6 +13,7 @@ A.V.home={
  html(C){const H=C.home,V=H.vis;
   return `<header class="hero"><div class="wrap">
    <div class="badge">${H.badge}</div>
+   ${H.hook?`<div class="hook">${H.hook.map(q=>`${q[0]==='myths'?`<a href="#home" onclick="var e=document.querySelector('.myths');if(e){e.scrollIntoView({behavior:'smooth',block:'center'});}return false">${q[1]}</a>`:`<a href="${q[0]}">${q[1]}</a>`}`).join('')}</div>`:''}
    <div class="atom"><div class="ow"><div class="orb o1"></div></div><div class="ow"><div class="orb o2"></div></div><div class="ow"><div class="orb o3"></div></div><div class="nuc"></div></div>
    <h1>${H.h1[0]}<span class="gt">${H.h1[1]}</span>${H.h1[2]}</h1>
    <div class="sub">${H.sub}</div>

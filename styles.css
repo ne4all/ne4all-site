@@ -1095,3 +1095,6 @@ header.hero .stat{backdrop-filter:none!important;-webkit-backdrop-filter:none!im
 .ft-c:hover{transform:none}
 #ai .ai-tab{box-shadow:0 2px 6px rgba(0,0,0,.25)!important}
 .stat b{unicode-bidi:plaintext!important}
+header.hero .hook{display:flex;flex-direction:column;gap:6px;align-items:center;margin:0 auto 22px}
+header.hero .hook a{color:#fff;font-size:clamp(1.05rem,2.4vw,1.35rem);font-weight:700;text-decoration:none;border-bottom:1px dashed rgba(255,255,255,.35);padding-bottom:2px}
+header.hero .hook a:hover{border-bottom-color:#C4B5FD;color:#E9E3FF}
