@@ -12,7 +12,7 @@ contactLbl:'Contact',footer:['Nuclear science for everyone, in Arabic and Englis
 
 home:{
  badge:'From the atom to a career, in one platform',
- hook:[['myths','Did you know your body is radioactive right now?'],['myths','Why can’t a nuclear reactor explode like a bomb?'],['#life','And how does radiation make blood transfusions safer?']],
+ hook:[['myths','Have you eaten something radioactive today?'],['#life','How can a doctor see inside your body without touching you?'],['#design','What if you designed your own nuclear reactor?']],
  h1:['Nuclear ','Science','<br>for Everyone'],
  sub:'NE FOR ALL',
  lead:'Nuclear science explained simply, from the atom to the reactor, with simulators you can try yourself.',
