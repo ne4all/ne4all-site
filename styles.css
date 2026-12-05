@@ -1094,4 +1094,4 @@ header.hero .stat{backdrop-filter:none!important;-webkit-backdrop-filter:none!im
 .ft-scr::after{display:none}
 .ft-c:hover{transform:none}
 #ai .ai-tab{box-shadow:0 2px 6px rgba(0,0,0,.25)!important}
-html[lang=ar] .stat b{direction:rtl!important}
+.stat b{unicode-bidi:plaintext!important}
