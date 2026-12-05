@@ -1,11 +1,11 @@
 /* ===== Nuclear AI assistant (docked side panel) ===== */
 (function(A){
 const TX={
- ar:{title:'🤖 المساعد النووي',sub:'اسألني أي شيء عن العلوم والهندسة النووية',ph:'اكتب سؤالك هنا...',send:'إرسال',tab:'🤖 المساعد النووي',close:'إخفاء',clear:'محادثة جديدة',
+ ar:{title:'المساعد النووي',sub:'اسألني أي شيء عن العلوم والهندسة النووية',ph:'اكتب سؤالك هنا...',send:'إرسال',tab:'المساعد النووي',close:'إخفاء',clear:'محادثة جديدة',
   hello:'مرحبًا! أنا المساعد النووي لموقع NE for All. اسألني عن الذرة والإشعاع والمفاعلات والطاقة النووية والتخصصات وفرص العمل في السعودية وخارجها.',
   sugg:['كيف يعمل المفاعل النووي؟','ما الفرق بين الانشطار والاندماج؟','أين يعمل المهندس النووي في السعودية؟','هل الأشعة الطبية خطيرة؟'],
   thinking:'جارٍ التفكير...',na:'المساعد غير متاح في هذا العرض. افتح الموقع عبر رابطه على Claude لاستخدامه.',busy:'الطلبات كثيرة الآن، حاول بعد قليل.',err:'حدث خطأ، حاول مرة أخرى.',note:'قد يخطئ المساعد أحيانًا؛ تحقّق من المعلومات المهمة.'},
- en:{title:'🤖 Nuclear Assistant',sub:'Ask me anything about nuclear science and engineering',ph:'Type your question...',send:'Send',tab:'🤖 Nuclear Assistant',close:'Hide',clear:'New chat',
+ en:{title:'Nuclear Assistant',sub:'Ask me anything about nuclear science and engineering',ph:'Type your question...',send:'Send',tab:'Nuclear Assistant',close:'Hide',clear:'New chat',
   hello:'Hi! I am the NE for All nuclear assistant. Ask me about atoms, radiation, reactors, nuclear energy, specialties, and jobs in Saudi Arabia and worldwide.',
   sugg:['How does a nuclear reactor work?','What is the difference between fission and fusion?','Where do nuclear engineers work?','Are medical X-rays dangerous?'],
   thinking:'Thinking...',na:'The assistant is not available in this view. Open the site from its Claude link to use it.',busy:'Too many requests right now, please try again shortly.',err:'Something went wrong, please try again.',note:'The assistant can make mistakes; verify important information.'}

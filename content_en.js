@@ -14,10 +14,10 @@ home:{
  badge:'From the atom to a career, in one platform',
  h1:['Nuclear ','Science','<br>for Everyone'],
  sub:'NE FOR ALL',
- lead:'Nuclear science, explained simply: atoms and radiation, reactors and nuclear safety, energy, waste and fusion, the most famous nuclear stories, and careers in nuclear engineering. Clear explanations and interactive simulators you can try yourself.',
- btns:['☢️ Try the reactor simulators','📡 Try the radiation exposure simulator','🚨 Try the radiological emergency simulator'],
+ lead:'Nuclear science explained simply, from the atom to the reactor, with simulators you can try yourself.',
+ btns:['Reactor simulators','Radiation exposure simulator','Radiological emergency simulator'],
  scroll:'↓ Scroll down',
- stats:[['~440','power reactors operating worldwide'],['~9%','of the world’s electricity is nuclear'],['200 MeV','released by splitting one uranium nucleus'],['1 pellet','of fuel ≈ the energy of about a ton of coal']],
+ stats:[['About 440','power reactors operating worldwide'],['About 9%','of the world’s electricity is nuclear'],['200 MeV','released by splitting one uranium nucleus'],['1 pellet','of fuel ≈ the energy of about a ton of coal']],
  jTag:'Start here',jTitle:'Where to start?',jSub:'Six short stops, and you will know what “nuclear” really means.',
  st:'Stop',
  stations:[

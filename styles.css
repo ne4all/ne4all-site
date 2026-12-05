@@ -1083,3 +1083,14 @@ figure.cph.org-art svg{width:100%;height:100%;display:block}
 .scale>div{display:flex;flex-direction:column;align-items:center;justify-content:flex-end}
 .scale{align-items:flex-end}
 .scale .arr{align-self:center;margin-bottom:22px}
+
+/* ---- calmer, hand-made look (Dec 2026) ---- */
+.gt{background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;color:#6D28D9!important;-webkit-text-fill-color:#6D28D9!important;animation:none!important}
+[data-theme=dark] .gt,header.hero .gt,.sh.pg-hero .gt{background:none!important;color:#C4B5FD!important;-webkit-text-fill-color:#C4B5FD!important}
+header.hero .badge{background:none!important;border:0!important;padding:0!important;border-radius:0!important;color:#A9B6CC!important;font-weight:600;font-size:.95rem;margin-bottom:14px}
+.btn.pri,button.pri,.ft-go{background:#6D28D9!important;box-shadow:none!important}
+.btn.pri:hover{background:#5B21B6!important;filter:none}
+header.hero .stat{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.ft-scr::after{display:none}
+.ft-c:hover{transform:none}
+#ai .ai-tab{box-shadow:0 2px 6px rgba(0,0,0,.25)!important}
