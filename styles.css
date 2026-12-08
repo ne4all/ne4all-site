@@ -1083,7 +1083,6 @@ figure.cph.org-art svg{width:100%;height:100%;display:block}
 .scale>div{display:flex;flex-direction:column;align-items:center;justify-content:flex-end}
 .scale{align-items:flex-end}
 .scale .arr{align-self:center;margin-bottom:22px}
-
 /* ---- calmer, hand-made look (Dec 2026) ---- */
 .gt{background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;color:#6D28D9!important;-webkit-text-fill-color:#6D28D9!important;animation:none!important}
 [data-theme=dark] .gt,header.hero .gt,.sh.pg-hero .gt{background:none!important;color:#C4B5FD!important;-webkit-text-fill-color:#C4B5FD!important}
@@ -1098,3 +1097,7 @@ header.hero .stat{backdrop-filter:none!important;-webkit-backdrop-filter:none!im
 header.hero .hook{display:flex;flex-direction:column;gap:6px;align-items:center;margin:0 auto 22px}
 header.hero .hook a{color:#fff;font-size:clamp(1.05rem,2.4vw,1.35rem);font-weight:700;text-decoration:none;border-bottom:1px dashed rgba(255,255,255,.35);padding-bottom:2px}
 header.hero .hook a:hover{border-bottom-color:#C4B5FD;color:#E9E3FF}
+/* featured cards: real photos */
+.ft-scr.ft-ph{height:170px;padding:0;overflow:hidden;background:#0B1424}
+.ft-scr.ft-ph img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
+.ft-c:hover .ft-scr.ft-ph img{transform:scale(1.04)}
