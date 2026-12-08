@@ -30,7 +30,7 @@ A.V.home={
   document.querySelectorAll('.flip').forEach(f=>f.onclick=()=>f.classList.toggle('on'));
   const V=C.home.vis,c=document.getElementById('chainCanvas');
   let U=[],N=[],F=[],running=false,count=0;
-  function setup(){const {w,h}=A.fitCanvas(c);U=[];N=[];F=[];count=0;const cols=9,rows=6;for(let i=0;i<cols;i++)for(let j=0;j<rows;j++)U.push({x:w*0.1+i*(w*0.8/(cols-1))+(j%2?w*0.04:0),y:h*0.12+j*(h*0.76/(rows-1)),alive:true});}
+  function setup(){const {w,h}=A.fitCanvas(c);U=[];N=[];F=[];count=0;const cols=9,rows=6;for(let i=0;i<cols;i++)for(let j=0;j<rows;j++)U.push({x:w*0.1+i*(w*0.8/(cols-1))+(j%2?w*0.04:0),y:h*0.2+j*(h*0.72/(rows-1)),alive:true});}
   function fire(){setup();const {h}=A.fitCanvas(c);N.push({x:0,y:h/2,vx:3,vy:(Math.random()-.5)*.6,l:400});running=true;}
   document.getElementById('chainBtn').onclick=fire;c.onclick=fire;
   return {frame(){
