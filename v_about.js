@@ -25,9 +25,7 @@ A.V.about={html(C){const t=T[A.LANG];
  return `<section><div class="wrap">${A.sh(t.tag,t.title,t.sub)}
  <div class="panel about-hero"><div class="avatar">${A.LANG==="ar"?"ع":"A"}</div><div><h3 style="font-size:1.45rem">${t.me}</h3><p style="color:#f0abfc;font-weight:700;margin-bottom:10px">${t.role}</p>${t.bio.map(p=>`<p style="color:var(--mut);margin-bottom:8px">${p}</p>`).join('')}</div></div>
  <div class="grid" style="margin-top:18px"><div class="card"><h3>${t.vTitle}</h3><p>${t.vision}</p></div><div class="card"><h3>${t.mTitle}</h3><p>${t.mission}</p></div></div>
- ${A.sh('',t.valTitle,'','margin-top:46px')}<div class="grid">${t.vals.map(v=>A.card(v[0],v[1],'',v[2])).join('')}</div>
  ${A.sh('',t.offTitle,'','margin-top:46px')}<div class="grid">${t.offer.map(v=>A.card(v[0],v[1],'',v[2])).join('')}</div>
- <div class="panel" style="margin-top:46px"><h3 style="margin-bottom:10px">${t.gTitle}</h3><ul class="jl" style="font-size:1rem">${t.goals.map(g=>`<li style="font-size:1rem">${g}</li>`).join('')}</ul></div>
  <div class="card" style="margin-top:18px;text-align:center"><h3>🤝 ${t.join}</h3><p>${t.joinT}</p></div>
  <div class="card contact" id="contact" style="margin-top:18px;text-align:center"><h3>${t.cT}</h3><p>${t.cP}</p><p class="mail" dir="ltr">ne4all.sa@gmail.com</p><a class="btn pri" href="mailto:ne4all.sa@gmail.com?subject=NE%20for%20All">${t.cB}</a></div>
  <p class="note">${t.note}</p></div></section>`;}};
