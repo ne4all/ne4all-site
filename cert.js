@@ -3,7 +3,7 @@
 const T={
  ar:{box:'🎓 مبروك! تستحق شهادة إتمام',hint:'اكتب اسمك كما تريد أن يظهر في الشهادة:',ph:'الاسم الكامل',pdf:'⬇️ تحميل الشهادة PDF',png:'🖼️ تحميل كصورة',need:'اكتب اسمك أولًا',
   low:'للحصول على شهادة الإتمام تحتاج 70٪ أو أكثر. أعد المحاولة!',
-  title:'شهادة إتمام',sub:'CERTIFICATE OF COMPLETION',certify:'تشهد منصة NE for All · النووي للجميع بأن',
+  title:'شهادة إتمام',sub:'CERTIFICATE OF COMPLETION',certify:'تشهد منصة NE for All · النووية للجميع بأن',
   done:'قد أتمّ بنجاح اختبار «أساسيات العلوم النووية»',score:'بنتيجة {s} من {t} ({p}٪)',grade:['جيد جدًا','ممتاز','ممتاز مع مرتبة الشرف'],gl:'التقدير',
   date:'التاريخ',id:'رقم الشهادة',sign:'عبدالمجيد عبدالله آل جحني',signR:'مؤسس المنصة',site:'NE for All · منصة تعليمية مستقلة للعلوم النووية',file:'NE4All-Certificate'},
  en:{box:'🎓 Congratulations! You earned a certificate',hint:'Type your name as it should appear on the certificate:',ph:'Full name',pdf:'⬇️ Download PDF certificate',png:'🖼️ Download as image',need:'Please enter your name first',

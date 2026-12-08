@@ -1,7 +1,7 @@
 window.CONTENT=window.CONTENT||{};
 CONTENT.ar={
 dir:'rtl',
-brandSub:'النووي للجميع',
+brandSub:'النووية للجميع',
 langBtn:'English',
 simple:'ببساطة:',
 approx:'القيم تقريبية ولأغراض تعليمية.',
