@@ -208,7 +208,7 @@ tools:{
 },
 
 quiz:{
- tag:'Quiz',title:['How much do you know about ','the nuclear world?'],sub:'12 quick questions. Don’t worry: each answer comes with a short explanation.',
+ tag:'Quiz',title:['How much do you know about ','nuclear science?'],sub:'12 quick questions. Don’t worry: each answer comes with a short explanation.',
  q:'Question',of:'of',next:'Next →',again:'↺ Retake the quiz',result:'Your score',msgs:['Good start! Browse the site and try again.','Nice work! You are on the right track.','Excellent! You have strong nuclear knowledge.','Amazing! You are a true nuclear expert 🏆'],
  items:[['What does the word “nuclear” mean?',['Related to electricity','Related to the nucleus of the atom','Related to the Sun','Related to weapons only'],1,'“Nuclear” comes from “nucleus”, the center of the atom.'],
  ['What determines which element an atom is?',['Number of neutrons','Number of free electrons','Number of protons','Size of the atom'],2,'The number of protons (atomic number) distinguishes one element from another.'],

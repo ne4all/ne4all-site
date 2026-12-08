@@ -4,16 +4,19 @@ const RX=/(?:[\p{Extended_Pictographic}\u{1F1E6}-\u{1F1FF}](?:️|‍|[\p{Extend
 const KEEP=new Set(['©','®','™']);
 const SKIP='svg,canvas,script,style,textarea,.em-pm,.keep-emo,.sf-core,.gi';
 const isArrow=s=>{const c=s.codePointAt(0);return (c>=0x2190&&c<=0x21FF)||(c>=0x2194&&c<=0x2199)||KEEP.has(s);};
-function frag(text){const f=document.createDocumentFragment();let last=0;RX.lastIndex=0;let m,changed=false;
+const STRIP='h1,h2,h3,h4,h5,button,.btn,.chip,.ft-go,.tag,.tab,summary,label,legend,th';
+const KEEPZ='#side,nav,#topnav,.side,.keep-emo,.ic,.icon-ok';
+function frag(text,strip){const f=document.createDocumentFragment();let last=0;RX.lastIndex=0;let m,changed=false;
  while((m=RX.exec(text))){const e=m[0];if(isArrow(e))continue;const name=(A.EMOJI_ICON||{})[e]||(A.EMOJI_ICON||{})[e.replace(/️/g,'')];
   if(m.index>last)f.appendChild(document.createTextNode(text.slice(last,m.index)));
-  if(name){const i=document.createElement('i');i.className='gi gi-'+name;i.innerHTML=A.icon(name);f.appendChild(i);}
-  let end=m.index+e.length;if(!name&&text[end]===' ')end++;last=end;changed=true;}
+  if(name&&!strip){const i=document.createElement('i');i.className='gi gi-'+name;i.innerHTML=A.icon(name);f.appendChild(i);}
+  let end=m.index+e.length;if((!name||strip)&&text[end]===' ')end++;last=end;changed=true;}
  if(!changed)return null;if(last<text.length)f.appendChild(document.createTextNode(text.slice(last)));return f;}
 function clean(root){if(!root||!A.icon)return;const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>{const p=n.parentElement;if(!p||p.closest(SKIP))return NodeFilter.FILTER_REJECT;RX.lastIndex=0;return RX.test(n.data)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_SKIP;}});
  const list=[];while(w.nextNode())list.push(w.currentNode);
  list.forEach(n=>{const p=n.parentElement;if(p&&(p.tagName==='OPTION'||p.tagName==='TITLE')){RX.lastIndex=0;n.data=n.data.replace(RX,m=>isArrow(m)?m:'').replace(/^\s+/,'');return;}
-  const f=frag(n.data);if(f)n.parentNode.replaceChild(f,n);});
+  const st=!!(p.closest(STRIP)&&!p.closest(KEEPZ)&&(p.closest(STRIP).textContent.replace(RX,'').trim().length>0));
+  const f=frag(n.data,st);if(f)n.parentNode.replaceChild(f,n);});
  root.querySelectorAll('.ic,[class$="-ic"]').forEach(e=>{if(!e.textContent.trim()&&!e.querySelector('svg,img'))e.remove();});}
 A.cleanEmoji=clean;
 let pend=0;const run=()=>{pend=0;['app','footer','side','topnav'].forEach(id=>clean(document.getElementById(id)));clean(document.querySelector('nav'));};

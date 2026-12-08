@@ -53,11 +53,11 @@ const N=[
 ];
 A.NEWS=N;
 const T={
- ar:{tag:'📰 الأخبار',title:['آخر ','الأخبار النووية'],sub:'أبرز ما يحدث في العالم النووي: مفاعلات جديدة، سياسات، أبحاث، وأخبار السعودية والمنطقة، مع رابط المصدر لكل خبر.',
+ ar:{tag:'📰 الأخبار',title:['آخر ','الأخبار النووية'],sub:'أبرز الأخبار النووية: مفاعلات جديدة، سياسات، أبحاث، وأخبار السعودية والمنطقة، مع رابط المصدر لكل خبر.',
   all:'الكل',me:'🇸🇦 السعودية والمنطقة',w:'🌍 العالم',src:'المصدر',read:'اقرأ الخبر ←',
   cat:{reactors:'مفاعلات',energy:'طاقة',policy:'سياسات',safe:'ضمانات',waste:'نفايات',industry:'صناعة'},
   note:'📌 نُحدِّث هذه الصفحة دوريًا. آخر تحديث: 14 نوفمبر 2026. الملخصات مكتوبة بأسلوبنا، والتفاصيل الكاملة في المصدر الأصلي.'},
- en:{tag:'📰 News',title:['Latest ','Nuclear News'],sub:'Key developments in the nuclear world: new reactors, policy, research, plus Saudi and regional news, each with a source link.',
+ en:{tag:'📰 News',title:['Latest ','Nuclear News'],sub:'Key nuclear developments: new reactors, policy, research, plus Saudi and regional news, each with a source link.',
   all:'All',me:'🇸🇦 Saudi & region',w:'🌍 World',src:'Source',read:'Read more →',
   cat:{reactors:'Reactors',energy:'Energy',policy:'Policy',safe:'Safeguards',waste:'Waste',industry:'Industry'},
   note:'📌 This page is updated periodically. Last update: 14 November 2026. Summaries are our own; full details are in the original source.'}
