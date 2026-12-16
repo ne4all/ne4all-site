@@ -33,8 +33,8 @@ function newsList(){return (A.NEWS||[]).slice().sort((a,b)=>b.d.localeCompare(a.
 function radarList(){return (A.radarData?A.radarData():[]).slice(0,3);}
 function whatsNew(){const t=L(),N=newsList(),R=radarList();
  return `<section class="wn"><div class="wrap"><h2 class="wn-h">${t.newT}</h2><div class="wn-g">
-  <div class="wn-col"><h4>${t.newR}</h4>${R.map(o=>`<a class="wn-it" href="#radar"><b>${esc(ar()?o.title_ar:o.title_en)}</b><span>${esc(o.org)}${o.city?' · '+esc(o.city):''}</span></a>`).join('')}<a class="wn-all" href="#radar">${t.all}</a></div>
-  <div class="wn-col"><h4>${t.newN}</h4>${N.map(n=>`<a class="wn-it" href="#news"><b>${esc(n[A.LANG][0])}</b><span>${esc(n.s||'')}</span></a>`).join('')}<a class="wn-all" href="#news">${t.all}</a></div>
+  <div class="wn-col"><h4>${t.newR}</h4>${R.map(o=>`<a class="wn-it wn-row" href="#radar">${A.oppThumb?A.oppThumb(o,'wn-logo'):''}<span class="wn-tx"><b>${esc(ar()?o.title_ar:o.title_en)}</b><span>${esc(o.org)}${o.city?' · '+esc(o.city):''}</span></span></a>`).join('')}<a class="wn-all" href="#radar">${t.all}</a></div>
+  <div class="wn-col"><h4>${t.newN}</h4>${N.map(n=>`<a class="wn-it wn-row" href="#news">${n.img?`<span class="wn-ph"><img src="${n.img}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"></span>`:''}<span class="wn-tx"><b>${esc(n[A.LANG][0])}</b><span>${esc(n.s||'')}</span></span></a>`).join('')}<a class="wn-all" href="#news">${t.all}</a></div>
  </div></div></section>`;}
 // ---------- search ----------
 let IDX=null,IDXL=null;

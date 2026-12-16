@@ -2,7 +2,22 @@
 (function(A){
 // Google Sheet id (shared "anyone with the link: viewer"). Empty = built-in data only.
 A.RADAR_SHEET='1bQf6h6qLXulNuOJQ7hj2lJZbCoQ_-FiMVmEsWsKY4FU';
-const COLS=['id','type','title_ar','title_en','org','city','deadline','posted','link','source','notes_ar','notes_en','status','verified'];
+const COLS=['id','type','title_ar','title_en','org','city','deadline','posted','link','source','notes_ar','notes_en','status','verified','image'];
+// image shown with each opportunity: the sheet's optional "image" column wins; otherwise the image the posting
+// itself carries (for job ads that is the employer's logo); otherwise the employer's logo from its own website.
+const OIMG={'enec':'https://rmkcdn.successfactors.com/96f27f57/a885ab61-bfa7-4230-b364-9.png',
+ 'nea-inle-2027':'https://www.oecd-nea.org/upload/docs/image/jpeg/2026-05/inle_2026_day_5_wdm2.jpg'};
+const ODOM=[[/fakeeh|فقيه/i,'fakeeh.care'],[/enec|الإمارات للطاقة النووية/i,''],[/\bsgs\b/i,'sgs.com'],[/atkins/i,'atkinsrealis.com'],
+ [/cleveland|كليفلاند/i,'clevelandclinicabudhabi.ae'],[/egis/i,'egis-group.com'],[/iaea|الوكالة الدولية للطاقة الذرية/i,'iaea.org'],
+ [/nrrc|الرقابة النووية والإشعاعية/i,'nrrc.gov.sa'],[/k\.?a\.?care|عبدالله للطاقة الذرية/i,'kacare.gov.sa'],[/جدارات|jadarat/i,'jadarat.sa'],
+ [/oecd|nea\b|الطاقة النووية \(/i,'oecd-nea.org'],[/world nuclear university/i,'world-nuclear-university.org'],[/ictp/i,'ictp.it'],[/animma/i,'animma.com']];
+A.oppImg=function(o){if(o.image)return {src:o.image,photo:true};
+ if(OIMG[o.id])return {src:OIMG[o.id],photo:/\.jpe?g/i.test(OIMG[o.id])};
+ const s=(o.org||'')+' '+(o.id||'');if(/enec/i.test(s))return {src:OIMG.enec};
+ for(const [re,d] of ODOM)if(d&&re.test(s))return {src:'https://www.google.com/s2/favicons?domain='+d+'&sz=128'};return null;};
+A.oppThumb=function(o,cls){const im=A.oppImg(o),org=(o.org||'').replace(/\(.*?\)/g,'').trim();
+ const ini=org.split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0]).join('').toUpperCase();
+ return im?`<span class="${cls}${im.photo?' ph':''}"><img src="${im.src}" alt="${org.replace(/"/g,'')}" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('ini');this.parentNode.textContent='${ini.replace(/'/g,'')}'"></span>`:`<span class="${cls} ini">${ini}</span>`;};
 A.RADAR_COLS=COLS;
 // built-in snapshot (16 Nov 2026), used when the sheet can't be reached
 const SEED=[
@@ -45,7 +60,7 @@ A.V.radar={html(C){const t=T[A.LANG];return `<section><div class="wrap">${A.sh(t
   const $=id=>document.getElementById(id);
   function card(o){const n=days(o.deadline),isNew=o.posted&&days(o.posted)!==null&&-days(o.posted)<=14;
    let dl=o.status==='upcoming'?`<b class="rr-up">${t.upcoming}</b>`:n===null?`<b>${t.open}</b>`:n===0?`<b class="rr-hot">${t.today}</b>`:`<b class="${n<=7?'rr-hot':''}">${fd(o.deadline)} · ${t.left.replace('{n}',n)}</b>`;
-   return `<article class="rr-c"><div class="rr-top"><span class="rr-t">${t.types[o.type]||o.type}</span>${isNew?`<span class="rr-new">${t.newB}</span>`:''}</div>
+   return `<article class="rr-c"><div class="rr-top">${A.oppThumb(o,'rr-logo')}<span class="rr-t">${t.types[o.type]||o.type}</span>${isNew?`<span class="rr-new">${t.newB}</span>`:''}</div>
     <h3>${esc(ar?o.title_ar||o.title_en:o.title_en||o.title_ar)}</h3><div class="rr-org">🏢 ${esc(o.org)}${o.city?' · 📍 '+esc(o.city):''}</div>
     <p>${esc(ar?o.notes_ar||o.notes_en:o.notes_en||o.notes_ar)}</p>
     <div class="rr-meta"><span>⏰ ${t.dl}: ${dl}</span></div>

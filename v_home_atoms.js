@@ -12,13 +12,13 @@ function visHTML(k,V){
 A.V.home={
  html(C){const H=C.home,V=H.vis;
   return `<header class="hero"><div class="wrap">
-   <div class="badge">${H.badge}</div>
+   <div class="hero-box"><div class="badge">${H.badge}</div>
    ${H.hook?`<div class="hook">${H.hook.map(q=>`${q[0][0]!=='#'?`<a href="#home" onclick="var e=document.querySelector('${q[0]}');if(e){e.scrollIntoView({behavior:'smooth',block:'start'});}return false">${q[1]}</a>`:`<a href="${q[0]}">${q[1]}</a>`}`).join('')}</div>`:''}
    <div class="atom"><div class="ow"><div class="orb o1"></div></div><div class="ow"><div class="orb o2"></div></div><div class="ow"><div class="orb o3"></div></div><div class="nuc"></div></div>
    <h1>${H.h1[0]}<span class="gt">${H.h1[1]}</span>${H.h1[2]}</h1>
    <div class="sub">${H.sub}</div>
    <p class="lead">${H.lead}</p>
-   <div class="sim-btns"><a href="#reactors" class="btn pri">${H.btns[0]}</a><a href="#radiation" class="btn pri">${H.btns[1]}</a><a href="#emergency" class="btn pri">${H.btns[2]}</a></div>
+   <div class="sim-btns"><a href="#home" class="btn pri" onclick="var e=document.querySelector('.story');if(e){e.scrollIntoView({behavior:'smooth',block:'start'});}return false">${H.btns[0]}</a><a href="#home" class="btn pri" onclick="var e=document.querySelector('.ft');if(e){e.scrollIntoView({behavior:'smooth',block:'start'});}return false">${H.btns[1]}</a></div></div>
    <div class="stats">${H.stats.map(s=>`<div class="stat"><b>${s[0]}</b><span>${s[1]}</span></div>`).join('')}</div>
    <div class="scroll-hint">${H.scroll}</div></div></header>
   <section style="padding-top:10px"><div class="wrap">${A.sh(H.jTag,H.jTitle,H.jSub)}

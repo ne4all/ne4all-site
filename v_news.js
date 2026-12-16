@@ -2,43 +2,43 @@
 (function(A){
 // r: me = Saudi / Arab region, w = world. Updated: 14 Nov 2026
 const N=[
- {d:'2026-11-13',r:'w',c:'safe',u:'https://world-nuclear-news.org/',
+ {img:'https://www.aljazeera.com/wp-content/uploads/2026/11/AFP__20260914__C8976PV__v1__HighRes__AustriaUnIaeaBoardGovernorsMeeting-1794560824.jpg?resize=960%2C720',d:'2026-11-13',r:'w',c:'safe',u:'https://www.aljazeera.com/news/2026/11/13/un-watchdog-calls-on-iran-to-reopen-nuclear-facilities-to-inspection',
   ar:['الوكالة الدولية تطالب إيران بإعادة التفتيش','في تقرير وُزّع على الدول الأعضاء، دعت الوكالة الدولية للطاقة الذرية طهران إلى إعادة وصول مفتشيها، وقالت إن غياب المعلومات عن المواقع والمواد النووية "مصدر قلق" يجب علاجه بسرعة. وردّت إيران بأن الوضع الأمني الحالي لا يسمح بذلك.'],
   en:['IAEA urges Iran to restore inspections','In a report circulated to member states, the IAEA asked Tehran to restore access for its inspectors, calling the lack of information on Iranian sites and material a proliferation concern. Iran said the current security situation does not allow it.'],s:'IAEA / AP'},
- {d:'2026-11-13',r:'w',c:'energy',u:'https://world-nuclear-news.org/',
+ {img:'https://world-nuclear-news.org/images/articles/cop31_730_60048.jpg',d:'2026-11-13',r:'w',c:'energy',u:'https://world-nuclear-news.org/articles/industry-urges-nuclear-recognition-in-cop31s-35-by-35-pledge',
   ar:['الصناعة النووية تطالب بمكان في تعهد COP31','طالبت جهات الصناعة النووية بالاعتراف بالطاقة النووية ضمن تعهد "35 بحلول 35" في مؤتمر المناخ COP31.'],
   en:['Industry seeks a place in COP31’s 35-by-35 pledge','Nuclear industry groups urged that nuclear power be recognised in the "35-by-35" pledge at the COP31 climate conference.'],s:'World Nuclear News'},
- {d:'2026-11-13',r:'w',c:'industry',u:'https://world-nuclear-news.org/',
+ {img:'https://world-nuclear-news.org/images/articles/BWXTCambridgeexpandedfacility(BWXT)_93072.png',d:'2026-11-13',r:'w',c:'industry',u:'https://world-nuclear-news.org/articles/bwxt-manufacturing-facility-expansion-complete',
   ar:['اكتمال توسعة مصنع BWXT في كندا','استثمار بنحو 80 مليون دولار كندي في مصنع كامبريدج بأونتاريو يرفع قدرة الشركة على تصنيع المكونات النووية الكبيرة للمفاعلات التقليدية والمتقدمة.'],
   en:['BWXT completes Ontario factory expansion','A CAD 80 million investment in the Cambridge, Ontario plant expands BWXT’s capacity to make large components for conventional and advanced reactors.'],s:'World Nuclear News'},
- {d:'2026-11-12',r:'w',c:'waste',u:'https://www.ans.org/news/',
+ {img:'https://www.ans.org/file/25837/l/1920_technetium-99-2.jpg',d:'2026-11-12',r:'w',c:'waste',u:'https://www.ans.org/news/article-8574/university-of-manchester-develops-new-methods-for-treating-radioactive-waste/',
   ar:['جامعة مانشستر تطور طرقًا جديدة لمعالجة النفايات المشعة','أعلن باحثون في جامعة مانشستر البريطانية عن أساليب جديدة لمعالجة النفايات المشعة.'],
   en:['University of Manchester develops new waste-treatment methods','Researchers at the University of Manchester reported new methods for treating radioactive waste.'],s:'ANS Nuclear Newswire'},
- {d:'2026-11-09',r:'w',c:'reactors',u:'https://www.nrc.gov/',
+ {img:'https://www.ans.org/file/25831/l/LONG%20MOTT%20CP%20ISSUANCE.png',d:'2026-11-09',r:'w',c:'reactors',u:'https://www.ans.org/news/article-8573/nrc-issues-construction-permit-for-dowxenergy-long-mott-project/',
   ar:['أول تصريح بناء لمفاعل غازي عالي الحرارة منذ نحو 60 عامًا','منحت هيئة الرقابة النووية الأمريكية (NRC) تصريح بناء لمشروع Long Mott التابع لشركتي Dow وX-energy في تكساس، وهو مفاعل مبرَّد بغاز الهيليوم داخل موقع صناعي. ولا يُتوقع تشغيله قبل أوائل الثلاثينيات.'],
   en:['First HTGR construction permit in nearly 60 years','The US NRC issued a construction permit for the Dow/X-energy Long Mott project in Texas, a helium-cooled reactor at an industrial site. Operation is not expected before the early 2030s.'],s:'NRC / ANS'},
- {d:'2026-10-19',r:'w',c:'reactors',u:'https://world-nuclear-news.org/',
+ {img:'https://world-nuclear-news.org/images/articles/FNPP_indonesia_rendering_Rosatom_730_96190.jpg',d:'2026-10-19',r:'w',c:'reactors',u:'https://world-nuclear-news.org/articles/rosatom-signs-floating-nuclear-power-deal-for-indonesia',
   ar:['روساتوم توقع صفقة محطة نووية عائمة لإندونيسيا','وقّعت روساتوم الروسية اتفاقًا لتوفير محطة طاقة نووية عائمة لإندونيسيا.'],
   en:['Rosatom signs floating-plant deal for Indonesia','Rosatom signed an agreement to supply a floating nuclear power plant to Indonesia.'],s:'World Nuclear News'},
- {d:'2026-10-15',r:'w',c:'reactors',u:'https://www.ans.org/news/',
+ {img:'https://world-nuclear-news.org/images/articles/Mochovce_NPP_730_16281.jpg',d:'2026-10-15',r:'w',c:'reactors',u:'https://world-nuclear-news.org/articles/mochovce-4-connected-to-the-grid',
   ar:['مفاعل موخوفتسي-4 في سلوفاكيا يتصل بالشبكة','اتصل المفاعل (من نوع VVER-440 بقدرة 471 ميغاواط) بالشبكة في 15 أكتوبر، بعد مشروع بدأ بناؤه عام 1986 وتوقف سنوات طويلة.'],
   en:['Slovakia’s Mochovce-4 connects to the grid','The VVER-440 unit (471 MWe) was connected on 15 October; construction began in 1986 and stalled for years.'],s:'ANS / WNN'},
- {d:'2026-10-15',r:'w',c:'reactors',u:'https://world-nuclear-news.org/',
+ {img:'https://world-nuclear-news.org/images/articles/polishsmr_730_SGE_63152.jpg',d:'2026-10-15',r:'w',c:'reactors',u:'https://world-nuclear-news.org/articles/joint-venture-formed-for-six-unit-smr-plant-in-poland',
   ar:['بولندا: مشروع مشترك لست مفاعلات صغيرة واتفاق لمحطة ثانية','تأسس مشروع مشترك لمحطة من ست وحدات مفاعلات صغيرة معيارية (SMR)، ووُقّع اتفاق على محطة نووية بولندية ثانية.'],
   en:['Poland: six-unit SMR venture and a second plant','A joint venture was formed for a six-unit SMR plant, and an agreement was signed on Poland’s second nuclear power plant.'],s:'World Nuclear News'},
- {d:'2026-10-12',r:'w',c:'reactors',u:'https://world-nuclear-news.org/',
+ {img:'https://world-nuclear-news.org/images/articles/rooppur_npp_730_rosatom_14957.jpg',d:'2026-10-12',r:'w',c:'reactors',u:'https://world-nuclear-news.org/articles/bangladeshs-rooppur-1-achieves-criticality',
   ar:['مفاعل روبور-1 في بنغلاديش يصل إلى الحرجية','وصل أول مفاعل في أول محطة نووية في بنغلاديش إلى حالة الحرجية، أي بدء التفاعل المتسلسل المستقر.'],
   en:['Bangladesh’s Rooppur-1 reaches criticality','The first unit of Bangladesh’s first nuclear plant reached criticality, a sustained chain reaction.'],s:'World Nuclear News'},
- {d:'2026-10-08',r:'w',c:'reactors',u:'https://world-nuclear-news.org/articles/chinese-reactors-start-up-milestones',
+ {img:'https://world-nuclear-news.org/images/articles/Changjiang3(CNNC)_29250.jpg',d:'2026-10-08',r:'w',c:'reactors',u:'https://world-nuclear-news.org/articles/chinese-reactors-start-up-milestones',
   ar:['الصين تتجاوز فرنسا في القدرة النووية','بعد ربط تيانوان-7 بالشبكة، وصلت القدرة النووية المركّبة في الصين إلى نحو 64 غيغاواط، متقدمة على فرنسا لأول مرة وخلف الولايات المتحدة فقط.'],
   en:['China overtakes France in nuclear capacity','With Tianwan-7 on the grid, China’s installed nuclear capacity reached about 64 GWe, ahead of France for the first time and second only to the USA.'],s:'World Nuclear News'},
- {d:'2026-10-01',r:'w',c:'reactors',u:'https://world-nuclear-news.org/',
+ {img:'https://world-nuclear-news.org/images/articles/ap1000s_vogtle_730_Georgia_power_11763.jpg',d:'2026-10-01',r:'w',c:'reactors',u:'https://world-nuclear-news.org/articles/usa-south-korea-targeting-six-ap1000-two-apr1400-units',
   ar:['أمريكا وكوريا الجنوبية تستهدفان 8 مفاعلات كبيرة','يستهدف البلدان بناء ست وحدات AP1000 ووحدتين APR1400.'],
   en:['USA and South Korea target eight large units','The two countries are targeting six AP1000 and two APR1400 units.'],s:'World Nuclear News'},
- {d:'2026-10-23',r:'w',c:'reactors',u:'https://www.ans.org/news/',
+ {img:'https://world-nuclear-news.org/images/articles/ACP100(CNNC)_66891_61461.jpg',d:'2026-10-23',r:'w',c:'reactors',u:'https://world-nuclear-news.org/articles/hot-testing-of-chinese-smr-under-way',
   ar:['بدء الاختبارات الساخنة لمفاعل Linglong One الصغير','بدأت الصين الاختبارات الوظيفية الساخنة لمفاعل ACP100 الصغير المعياري، تمهيدًا لتحميل الوقود خلال العام القادم.'],
   en:['Hot tests begin for China’s Linglong One SMR','Hot functional tests started on the ACP100 small modular reactor, with fuel loading targeted within the coming year.'],s:'ANS Nuclear Newswire'},
- {d:'2026-09-01',r:'me',c:'reactors',u:'https://guest.meed.com/gulf-nuclear-revival-takes-shape/',
+ {img:'https://world-nuclear-news.org/images/articles/eldabaarpvlifted_730_28530.jpg',d:'2026-09-01',r:'me',c:'reactors',u:'https://world-nuclear-news.org/articles/reactor-vessel-installed-in-el-dabaas-second-unit',
   ar:['مصر: تركيب وعاء ضغط المفاعل في الوحدة 2 بالضبعة','تتقدم محطة الضبعة (4 وحدات، 4.8 غيغاواط) مع روساتوم، وتم تركيب وعاء الضغط للوحدة الثانية في يوليو، ويُتوقع إنتاج أول كهرباء في 2028.'],
   en:['Egypt: reactor vessel installed at El-Dabaa Unit 2','The four-unit, 4.8 GW El-Dabaa plant with Rosatom installed Unit 2’s pressure vessel in July; first power is expected in 2028.'],s:'MEED'},
  {d:'2026-09-01',r:'me',c:'energy',u:'https://guest.meed.com/gulf-nuclear-revival-takes-shape/',
@@ -63,7 +63,7 @@ const T={
   note:'📌 This page is updated periodically. Last update: 14 November 2026. Summaries are our own; full details are in the original source.'}
 };
 const fd=d=>{try{return new Date(d+'T12:00:00').toLocaleDateString(A.LANG==='ar'?'ar-SA-u-ca-gregory-nu-latn':'en-GB',{day:'numeric',month:'long',year:'numeric'});}catch(e){return d;}};
-const card=(n,t)=>{const x=n[A.LANG];return `<article class="ncard" data-r="${n.r}"><div class="nm"><span class="tag${n.r==='me'?' me':''}">${t.cat[n.c]}</span><span>${fd(n.d)}</span></div><h3>${x[0]}</h3><p>${x[1]}</p><div class="nm"><span>${t.src}: ${n.s}</span><a href="${n.u}" target="_blank" rel="noopener">${t.read}</a></div></article>`;};
+const card=(n,t)=>{const x=n[A.LANG];return `<article class="ncard${n.img?' has-img':''}" data-r="${n.r}">${n.img?`<a class="n-img" href="${n.u}" target="_blank" rel="noopener"><img src="${n.img}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"></a>`:''}<div class="nm"><span class="tag${n.r==='me'?' me':''}">${t.cat[n.c]}</span><span>${fd(n.d)}</span></div><h3>${x[0]}</h3><p>${x[1]}</p><div class="nm"><span>${t.src}: ${n.s}</span><a href="${n.u}" target="_blank" rel="noopener">${t.read}</a></div></article>`;};
 A.V.news={html(C){const t=T[A.LANG];const L=N.slice().sort((a,b)=>b.d.localeCompare(a.d));
  return `<section><div class="wrap">${A.sh(t.tag,t.title,t.sub)}
  <div class="news-f"><button class="on" data-f="all">${t.all}</button><button data-f="me">${t.me}</button><button data-f="w">${t.w}</button></div>
