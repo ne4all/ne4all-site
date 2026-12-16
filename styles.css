@@ -1105,14 +1105,8 @@ header.hero .hook a:hover{border-bottom-color:#C4B5FD;color:#E9E3FF}
 /* real photo heroes: no overlay, text kept readable with a soft shadow */
 header.hero:has(.hero-photo) :is(h1,h2,p,li,.badge,.tag),.sh.pg-hero:has(.pg-photo) :is(h1,h2,p,li,.tag){text-shadow:0 1px 3px rgba(0,0,0,.6),0 0 18px rgba(0,0,0,.4)}
 
-/* home hero: photo stays natural; text sits on a flat dark panel so it reads over any part of the sky */
-header.hero .hero-box{max-width:620px;padding:26px 28px 24px;border-radius:16px;background:rgba(8,15,30,.74);border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
-header.hero .hero-box .badge{margin-bottom:16px}
-header.hero .hero-box .sim-btns{margin-bottom:0}
-header.hero:has(.hero-photo) :is(h1,h2,p,li,.badge,.tag){text-shadow:none}
-header.hero .stats{margin-top:22px}
-header.hero .stat{background:rgba(8,15,30,.74)!important;border-color:rgba(255,255,255,.14)!important}
-@media(max-width:600px){header.hero .hero-box{padding:20px 18px}}
+/* home hero: photo darkened again (as before) so the text reads clearly */
+header.hero:has(.hero-photo):before{content:'';position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(11,26,51,.72),rgba(11,26,51,.8) 55%,rgba(11,26,51,.95)),radial-gradient(900px 400px at 80% 0%,rgba(124,58,237,.35),transparent 60%)}
 
 /* images with news and opportunities */
 .wn-row{flex-direction:row!important;align-items:center;gap:12px!important}
