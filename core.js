@@ -50,7 +50,7 @@ A.card=(ic,t,en,p,extra)=>`<div class="card">${ic?`<div class="ic">${ic}</div>`:
   };
   A.setLang=function(l){A.LANG=l;A.C=CONTENT[l];try{localStorage.setItem('ne4all-lang',l);}catch(e){}A.shell();A.route(true);};
   A.route=function(){
-    let v=(location.hash||'#home').slice(1);if(!A.V[v])v='home';
+    let v=location.hash.slice(1)||window.NE_VIEW||'home';if(!A.V[v])v='home';
     if(A.mod&&A.mod.destroy)try{A.mod.destroy();}catch(e){}
     A.mod=null;
     const app=document.getElementById('app');
