@@ -110,7 +110,7 @@ function decorate(v){const app=document.getElementById('app');if(!app)return;con
   sh.insertAdjacentHTML('afterbegin',`<div class="crumb"><a href="#home">${nav.home||'Home'}</a><span>›</span><b>${nav[v]||''}</b></div>`);
   sh.insertAdjacentHTML('beforeend',`<div class="pg-art">${ART[v]||ART.atoms}</div>`);
   const k=PAGE_PH[v];if(k){sh.insertAdjacentHTML('afterbegin',IMG(k,1280,'pg-photo',true,'.sh'));sh.insertAdjacentHTML('beforeend',cred(k));}
-  if(v==='about'){sh.classList.add('pg-about');sh.insertAdjacentHTML('beforeend','<div class="pg-brand"><img src="assets/logo-mark-dark.png" alt="NE for All"><div><b>NE for All</b><span>النووية للجميع</span></div></div>');}}}
+  if(v==='about'){sh.classList.add('pg-about');sh.insertAdjacentHTML('beforeend','<div class="pg-brand"><img src="assets/logo-mark.png" alt="NE for All"><div><b>NE for All</b><span>النووية للجميع</span></div></div>');}}}
  if(v==='radiation')app.querySelectorAll('.card>.ic').forEach(ic=>{const k=ic.textContent.trim();if(RADIC[k]&&!ic.dataset.p){ic.dataset.p=1;ic.classList.add('ic-rad');ic.innerHTML=RADIC[k];}});
  ORGRULES.filter(r=>r[0]===v).forEach(([,rx,k,na,ne])=>{const h=[...app.querySelectorAll('.card h3,.card h4')].find(x=>rx.test(x.textContent.trim()));if(!h)return;const card=h.closest('.card');if(!card||card.querySelector(':scope>figure.cph'))return;card.classList.add('has-ph');
   card.insertAdjacentHTML('afterbegin',`<figure class="cph org-art">${ORGART[k].replace(/oag/g,"oag"+k).replace(/ckg/g,"ckg"+k)}<figcaption><span>${ar?na:ne}</span><small>${ar?'رسم توضيحي من NE for All':'Illustration by NE for All'}</small></figcaption></figure>`);});
