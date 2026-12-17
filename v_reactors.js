@@ -255,7 +255,7 @@ A.V.reactors={
    const d=document.createElement('div');d.className='rpanel'+(id==='pwr'?'':' hide');d.dataset.r=id;
    d.innerHTML=`<div class="panel rinfo"><div><h3 style="font-size:1.35rem">${T.name}</h3><p style="color:var(--mut);margin-top:6px">${T.desc}</p></div><div class="facts">${T.facts.map(f=>`<div><small>${f[0]}</small><b>${f[1]}</b></div>`).join('')}</div></div>
    <div class="panel simbox"><div><div class="plant"><canvas></canvas><div class="status">${R.st.safe}</div><div class="damage hide"></div></div>
-     <div class="hint3d">${C.hint3d}</div><div class="hint3d" style="color:#67e8f9;font-weight:700">${R.clickHint}</div><div class="legend">${R.legend.map(l=>`<span>${l}</span>`).join('')}</div>
+     <div class="hint3d">${C.hint3d}</div><div class="hint3d hint3d-click">${R.clickHint}</div><div class="legend">${R.legend.map(l=>`<span>${l}</span>`).join('')}</div>
      <div class="scen"><b style="width:100%;font-size:.9rem">${R.scTitle}</b><button class="chip" data-s="pump">${R.sc.pump}</button><button class="chip" data-s="rod">${R.sc.rod}</button><button class="chip" data-s="sbo">${R.sc.sbo}</button><button class="chip hide" data-s="eccs" style="background:#6D28D9;color:#fff">${R.sc.eccs}</button></div>
      <div class="mission hide"></div></div>
     <div><div class="meters">

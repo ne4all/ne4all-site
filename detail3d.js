@@ -138,11 +138,11 @@ A.openDetail=function(sim,key,plantEl){
  const D=A.C.reactors.det[key]||A.C.reactors.det.reactor;
  const ov=document.createElement('div');ov.className='det3d';
  ov.innerHTML=`<div class="det-stage"></div><div class="det-info"><button class="btn det-back">${A.C.reactors.back}</button><h4>${D.t}</h4><ol>${D.s.map(x=>`<li>${x}</li>`).join('')}</ol><p class="det-fact">💡 ${D.f}</p></div>`;
- plantEl.appendChild(ov);plantEl.classList.add('det-open');
+ document.body.appendChild(ov);document.body.classList.add('det-modal');const esc=e=>{if(e.key==='Escape')ov.querySelector('.det-back').click();};document.addEventListener('keydown',esc);
  const stage=ov.querySelector('.det-stage');
  const T=THREE;const st=A.stage3d(stage,{target:new T.Vector3(0,3.4,0),az:-0.5,el:0.25,dist:key==='tower'?28:key==='cont'?22:16,minD:5,maxD:45,near:0.05,far:300,fov:42});
  base(st);let upd=null;try{upd=(B[key]||B.reactor)(st,sim);}catch(e){console.error(e);}
- const api={update(dt){if(upd)upd(dt);st.render();},close(){st.dispose();ov.remove();plantEl.classList.remove('det-open');}};
+ const api={update(dt){if(upd)upd(dt);st.render();},close(){st.dispose();ov.remove();document.body.classList.remove('det-modal');document.removeEventListener('keydown',esc);}};
  ov.querySelector('.det-back').onclick=()=>{sim.det=null;api.close();};
  return api;
 };
