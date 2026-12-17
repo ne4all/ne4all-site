@@ -49,10 +49,8 @@ const REF={
 };
 A.V.refs={
  html(C){const ar=A.LANG==='ar',i=ar?0:1;
-  return `<section><div class="wrap">${A.sh(ar?'المراجع':'References',ar?['المراجع ','النووية']:['Nuclear ','references'],ar?'مصادر موثوقة لتفهم معنى الطاقة النووية والهندسة النووية والإشعاع، وكتب ومنصات للتعمق أكثر.':'Trusted sources to understand nuclear energy, nuclear engineering and radiation, plus books and platforms to go deeper.')}
+  return `<section><div class="wrap">${A.sh(ar?'المراجع':'References',ar?['المراجع ','النووية']:['Nuclear ','references'],ar?'مصادر موثوقة لتفهم معنى الطاقة النووية والهندسة النووية والإشعاع، وكتب أساسية للتعمق أكثر.':'Trusted sources to understand nuclear energy, nuclear engineering and radiation, plus core textbooks to go deeper.')}
   <div class="grid">${REF.defs.map(d=>`<div class="card"><h3>${d.t[i]}</h3><p>${d.d[i]}</p><ul class="rl">${d.links.map(l=>`<li><a href="${l[1]}" target="_blank" rel="noopener">${l[0]} ↗</a></li>`).join('')}</ul></div>`).join('')}</div>
-  ${A.sh('',ar?'المنظمات والجهات الرسمية':'Organizations & official bodies','','margin-top:46px')}
-  <div class="grid">${REF.orgs.map(o=>`<a class="card refa" href="${o[3]}" target="_blank" rel="noopener"><h3>${o[0]} ↗</h3><p>${ar?o[1]:o[2]}</p></a>`).join('')}</div>
   ${A.sh('',ar?'كتب أساسية في الهندسة النووية':'Core nuclear engineering textbooks','','margin-top:46px')}
   <div class="grid">${REF.books.map(b=>`<div class="card"><div class="ic">📘</div><h3 style="direction:ltr;text-align:start">${b[0]}</h3><p style="direction:ltr;text-align:start;color:#c4b5fd">${b[1]}</p><p>${b[2][i]}</p></div>`).join('')}</div>
   <p class="note">${ar?'روابط خارجية تُفتح في نافذة جديدة. المحتوى فيها مسؤولية الجهات الناشرة.':'External links open in a new window; their content is the responsibility of the publishers.'}</p></div></section>`;}

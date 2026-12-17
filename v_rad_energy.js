@@ -126,8 +126,6 @@ A.V.energy={
   <div class="panel" style="margin-top:14px"><h3 style="margin-bottom:8px">${E.co2T}</h3>${bars(E.co2,false)}</div>
   <p class="note">${E.src}</p>
   ${A.sh('',E.pcTitle,'','margin-top:46px')}<div class="grid"><div class="card"><h3>${E.prosT}</h3><ul>${E.pros.map(x=>`<li>${x}</li>`).join('')}</ul></div><div class="card"><h3>${E.consT}</h3><ul>${E.cons.map(x=>`<li>${x}</li>`).join('')}</ul></div></div>
-  ${A.sh('',E.wTitle,'','margin-top:46px')}<div class="grid">${E.waste.map(c=>A.card(c[0],c[1],'',c[2])).join('')}</div>
-  ${A.sh('',E.fuTitle,E.fuSub,'margin-top:46px')}<div class="grid">${E.fu.map(c=>A.card(c[0],c[1],'',c[2])).join('')}</div>
-  <div class="panel" style="margin-top:16px">${A.table(E.fvf)}</div></div></section>`;}
+  ${A.sh('',E.wTitle,'','margin-top:46px')}<div class="grid">${E.waste.map(c=>A.card(c[0],c[1],'',c[2])).join('')}</div></div></section>`;}
 };
 })(APP);
