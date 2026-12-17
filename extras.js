@@ -132,6 +132,6 @@ const gInit=A.V.glossary.init;A.V.glossary.init=function(C){const m=gInit?gInit.
 
 /* ---------- attach sections to existing pages ---------- */
 function wrap(v,fn,init){const V=A.V[v];if(!V)return;const h0=V.html,i0=V.init;V.html=function(C){return h0.call(this,C)+fn();};if(init)V.init=function(C){const m=i0?i0.call(this,C):null;try{init();}catch(e){console.error(e);}return m;};}
-wrap('atoms',ffSec);wrap('life',mpSec);wrap('energy',wsSec,wsInit);
+wrap('atoms',ffSec);wrap('life',mpSec);/* energy: the waste section above already covers this */
 A.RF=RF;
 })(APP);
