@@ -32,13 +32,13 @@ const SEED=[
  ['jadarat','portal','منصة جدارات للوظائف الحكومية','Jadarat national jobs platform','منصة جدارات','السعودية','','','https://jadarat.sa','Jadarat','ابحث فيها عن: نووي، إشعاع، فيزياء طبية، طب نووي.','Search for: nuclear, radiation, medical physics, nuclear medicine.','open','2026-11-16']
 ];
 const T={
- ar:{tag:'📡 رادار الفرص النووية',title:['كل فرصة نووية ','في مكان واحد'],sub:'وظائف وتدريب ومنح ودورات في المجال النووي في السعودية والعالم، مع آخر موعد للتقديم ورابط المصدر الرسمي. نحدّثها أسبوعيًا.',
+ ar:{tag:'📡 رادار الفرص النووية',title:['كل فرصة نووية ','في مكان واحد'],sub:'وظائف وتدريب ومنح ودورات في المجال النووي في السعودية والعالم، مع آخر موعد للتقديم ورابط المصدر الرسمي. نحدّثها يوميًا.',
   types:{all:'الكل',job:'💼 وظائف',intern:'🎓 تدريب',scholar:'🏅 منح',training:'📚 دورات وبرامج',portal:'🔗 بوابات رسمية'},
   q:'ابحث: مدينة، جهة، تخصص…',dl:'آخر موعد',open:'مفتوح',left:'باقي {n} يوم',today:'آخر يوم اليوم!',upcoming:'قريبًا',newB:'جديد',src:'المصدر',apply:'التقديم ←',ver:'آخر تحقق',
   none:'ما فيه فرص مطابقة حاليًا.',live:'🟢 محدّث من قاعدة البيانات',offline:'📦 نسخة محفوظة',
   sug:'عندك فرصة نووية مو موجودة؟ أرسلها لنا:',
   note:'⚠️ نجمع الفرص من مصادر عامة ونتحقق منها دوريًا، لكن تأكد دائمًا من الشروط والمواعيد في الموقع الرسمي قبل التقديم.'},
- en:{tag:'📡 Nuclear Opportunities Radar',title:['Every nuclear opportunity, ','in one place'],sub:'Jobs, internships, scholarships and courses in the nuclear field in Saudi Arabia and worldwide, with deadlines and official source links. Updated weekly.',
+ en:{tag:'📡 Nuclear Opportunities Radar',title:['Every nuclear opportunity, ','in one place'],sub:'Jobs, internships, scholarships and courses in the nuclear field in Saudi Arabia and worldwide, with deadlines and official source links. Updated daily.',
   types:{all:'All',job:'💼 Jobs',intern:'🎓 Internships',scholar:'🏅 Scholarships',training:'📚 Courses & programmes',portal:'🔗 Official portals'},
   q:'Search: city, organization, field…',dl:'Deadline',open:'Open',left:'{n} days left',today:'Last day today!',upcoming:'Coming soon',newB:'New',src:'Source',apply:'Apply →',ver:'Last checked',
   none:'No matching opportunities right now.',live:'🟢 Live from the database',offline:'📦 Saved copy',
