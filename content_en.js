@@ -224,5 +224,5 @@ quiz:{
  ['What powers the Sun?',['Nuclear fission','Chemical burning','Nuclear fusion','Static electricity'],2,'In the Sun’s core, hydrogen nuclei fuse into helium and release enormous energy.']]
 },
 
-glossary:{tag:'Nuclear Reference',title:['The nuclear ','reference'],sub:'Terms, constants, equations, units and tables in one place, in Arabic and English.',search:'🔍 Search a term...',none:'Term not found.'}
+glossary:{tag:'Nuclear Reference',title:['The nuclear ','reference'],sub:'Terms, constants, equations, units, tables, textbooks and trusted sources in one place, in Arabic and English.',search:'🔍 Search a term...',none:'Term not found.'}
 };
