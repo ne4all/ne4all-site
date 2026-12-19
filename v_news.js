@@ -2,6 +2,9 @@
 (function(A){
 // r: me = Saudi / Arab region, w = world. Updated: 19 Dec 2026
 const N=[
+ {img:'https://www.ans.org/file/26379/l/Marvel%20microreactor.jpg',d:'2026-12-18',r:'w',c:'reactors',u:'https://www.ans.org/news/2026-12-18/article-8677/marvel-microreactor-goes-critical/',
+  ar:['المفاعل الصغير MARVEL يصل إلى الحرجية في أيداهو','بلغ مفاعل MARVEL التجريبي حالة الحرجية في مختبر أيداهو الوطني الأمريكي، وهو مفاعل مبرَّد بخليط الصوديوم والبوتاسيوم بقدرة حرارية 85 كيلوواط. ومن المقرر إجراء اختبارات تشغيل إضافية قبل الوصول إلى القدرة الكاملة في أواخر 2027.'],
+  en:['MARVEL microreactor reaches criticality in Idaho','The MARVEL test microreactor at Idaho National Laboratory went critical, using a sodium-potassium coolant and a design rating of 85 kW thermal. More startup tests follow, with full-power operation targeted for late 2027.'],s:'ANS Nuclear News'},
  {img:'https://www.meed.com//Uploads/NewsArticle/22671093/main.jpg',d:'2026-12-16',r:'me',c:'industry',u:'https://www.meed.com/saudi-nuclear-plant-awaits-consultancy-bids',
   ar:['محطة الدويهين تنتظر عروض الاستشاري الهندسي','تستعد شركة الدويهين للطاقة النووية لاستلام العروض على عقد استشاري المالك لمحطتها النووية قبل نهاية ديسمبر، بعد تأهيل مسبق للشركات وطرح طلب العروض في الربع الثالث من 2026. وتشير مصادر إلى أن الجدول الزمني قد يمتد إلى 2027.'],
   en:['Duwaiheen plant awaits consultancy bids','The Duwaiheen Nuclear Energy Company expects bids later this month for the owner\'s engineer contract of its planned nuclear plant, after a prequalification round and a request for proposals issued in Q3 2026. Sources say the timetable could slip into 2027.'],s:'MEED'},
