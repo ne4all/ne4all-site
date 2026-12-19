@@ -1,7 +1,13 @@
 /* ===== NEWS ===== */
 (function(A){
-// r: me = Saudi / Arab region, w = world. Updated: 18 Dec 2026
+// r: me = Saudi / Arab region, w = world. Updated: 19 Dec 2026
 const N=[
+ {img:'https://www.meed.com//Uploads/NewsArticle/22671093/main.jpg',d:'2026-12-16',r:'me',c:'industry',u:'https://www.meed.com/saudi-nuclear-plant-awaits-consultancy-bids',
+  ar:['محطة الدويهين تنتظر عروض الاستشاري الهندسي','تستعد شركة الدويهين للطاقة النووية لاستلام العروض على عقد استشاري المالك لمحطتها النووية قبل نهاية ديسمبر، بعد تأهيل مسبق للشركات وطرح طلب العروض في الربع الثالث من 2026. وتشير مصادر إلى أن الجدول الزمني قد يمتد إلى 2027.'],
+  en:['Duwaiheen plant awaits consultancy bids','The Duwaiheen Nuclear Energy Company expects bids later this month for the owner\'s engineer contract of its planned nuclear plant, after a prequalification round and a request for proposals issued in Q3 2026. Sources say the timetable could slip into 2027.'],s:'MEED'},
+ {img:'https://www.ans.org/file/26381/l/kazatompromkairos.jpg',d:'2026-12-18',r:'w',c:'policy',u:'https://www.ans.org/news/2026-12-18/article-8678/g20-provides-setting-for-new-nuclear-agreements/',
+  ar:['اتفاقيات نووية جديدة على هامش قمة العشرين','شهدت قمة مجموعة العشرين في ميامي توقيع عقد لتوريد اليورانيوم من كازاتومبروم إلى شركة كايروس باور، واتفاق تعاون بين هولتك وأوزبكستان لدراسة مواقع لمحطة مفاعلات صغيرة، إضافة إلى بيان أمريكي بولندي يؤكد الشراكة النووية المدنية.'],
+  en:['New nuclear agreements at the G20 summit','At the G20 summit in Miami, Kazatomprom agreed to supply uranium to Kairos Power, Holtec and Uzbekistan signed a deal to assess sites for an SMR-300 plant, and the US and Poland reaffirmed their civil nuclear partnership.'],s:'ANS Nuclear Newswire'},
  {img:'https://world-nuclear-news.org/images/articles/Vogtle4(GeorgiaPower)_62088_93171.jpg',d:'2026-12-09',r:'me',c:'reactors',u:'https://world-nuclear-news.org/articles/westinghouse-ready-to-make-reactor-offer-to-saudi-arabia',
   ar:['وستنغهاوس تعرض مفاعلين AP1000 على السعودية','وافق مجلس إدارة وستنغهاوس على مقترح لبناء مفاعلين من طراز AP1000 بقدرة نحو 2.3 جيجاواط لصالح شركة الدويهين للطاقة النووية. وكانت الشركة الأمريكية خارج المنافسة سابقًا لعدم وجود اتفاقية تعاون نووي بين البلدين.'],
   en:['Westinghouse offers two AP1000s to Saudi Arabia','The Westinghouse board approved a proposal to build two AP1000 reactors, about 2.3 GW in total, for the Duwaiheen Nuclear Energy Company. The US firm had been left out of the earlier bidding because no bilateral nuclear cooperation agreement existed.'],s:'World Nuclear News'},
@@ -68,11 +74,11 @@ const T={
  ar:{tag:'📰 الأخبار',title:['آخر ','الأخبار النووية'],sub:'أبرز الأخبار النووية: مفاعلات جديدة، سياسات، أبحاث، وأخبار السعودية والمنطقة، مع رابط المصدر لكل خبر.',
   all:'الكل',me:'🇸🇦 السعودية والمنطقة',w:'🌍 العالم',src:'المصدر',read:'اقرأ الخبر ←',
   cat:{reactors:'مفاعلات',energy:'طاقة',policy:'سياسات',safe:'ضمانات',waste:'نفايات',industry:'صناعة'},
-  note:'📌 نُحدِّث هذه الصفحة دوريًا. آخر تحديث: 18 ديسمبر 2026. الملخصات مكتوبة بأسلوبنا، والتفاصيل الكاملة في المصدر الأصلي.'},
+  note:'📌 نُحدِّث هذه الصفحة دوريًا. آخر تحديث: 19 ديسمبر 2026. الملخصات مكتوبة بأسلوبنا، والتفاصيل الكاملة في المصدر الأصلي.'},
  en:{tag:'📰 News',title:['Latest ','Nuclear News'],sub:'Key nuclear developments: new reactors, policy, research, plus Saudi and regional news, each with a source link.',
   all:'All',me:'🇸🇦 Saudi & region',w:'🌍 World',src:'Source',read:'Read more →',
   cat:{reactors:'Reactors',energy:'Energy',policy:'Policy',safe:'Safeguards',waste:'Waste',industry:'Industry'},
-  note:'📌 This page is updated periodically. Last update: 18 December 2026. Summaries are our own; full details are in the original source.'}
+  note:'📌 This page is updated periodically. Last update: 19 December 2026. Summaries are our own; full details are in the original source.'}
 };
 const fd=d=>{try{return new Date(d+'T12:00:00').toLocaleDateString(A.LANG==='ar'?'ar-SA-u-ca-gregory-nu-latn':'en-GB',{day:'numeric',month:'long',year:'numeric'});}catch(e){return d;}};
 const card=(n,t)=>{const x=n[A.LANG];return `<article class="ncard${n.img?' has-img':''}" data-r="${n.r}">${n.img?`<a class="n-img" href="${n.u}" target="_blank" rel="noopener"><img src="${n.img}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"></a>`:''}<div class="nm"><span class="tag${n.r==='me'?' me':''}">${t.cat[n.c]}</span><span>${fd(n.d)}</span></div><h3>${x[0]}</h3><p>${x[1]}</p><div class="nm"><span>${t.src}: ${n.s}</span><a href="${n.u}" target="_blank" rel="noopener">${t.read}</a></div></article>`;};
