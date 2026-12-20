@@ -1,7 +1,16 @@
 /* ===== NEWS ===== */
 (function(A){
-// r: me = Saudi / Arab region, w = world. Updated: 19 Dec 2026
+// r: me = Saudi / Arab region, w = world. Updated: 20 Dec 2026
 const N=[
+ {img:'https://ajel.sa/cdn-cgi/image/width=1200,height=675,fit=cover,gravity=auto,format=jpeg/https://cdn.ajel.sa/articles/2026-12/template-person-1-1797687721518-QrQEk5tw.jpg',d:'2026-12-19',r:'me',c:'safe',u:'https://ajel.sa/local/fmb444zve',
+  ar:['الرقابة النووية: معاهدة عدم الانتشار تكفل الاستخدام السلمي','أوضحت هيئة الرقابة النووية والإشعاعية أن حق الدول في الحصول على التقنية النووية السلمية مرتبط بالتزامها بسلمية أنشطتها، وأن الوكالة الدولية للطاقة الذرية تتحقق من ذلك عبر اتفاقيات الضمانات الشاملة.'],
+  en:['NRRC: the NPT secures access to peaceful nuclear technology','Saudi Arabia\'s Nuclear and Radiological Regulatory Commission said a state\'s right to peaceful nuclear technology is tied to keeping its activities peaceful, with the IAEA verifying this through comprehensive safeguards agreements.'],s:'Ajel / NRRC'},
+ {img:'https://world-nuclear-news.org/images/articles/705489fe-10d0-43a1-82fe-8eae2129e864_96545.jpg',d:'2026-12-18',r:'w',c:'safe',u:'https://www.world-nuclear-news.org/articles/taipower-applies-to-restart-second-nuclear-power-plant',
+  ar:['تايباور تطلب إعادة تشغيل محطة كوشنغ في تايوان','قدّمت شركة تايباور طلبًا إلى هيئة السلامة النووية التايوانية لتجديد ترخيص محطة كوشنغ وخطة لإعادة تشغيل وحدتيها المتوقفتين منذ 2021 و2023، وستراجع الهيئة الطلب فنيًا وميدانيًا قبل أي تشغيل.'],
+  en:['Taipower applies to restart Kuosheng plant','Taipower asked Taiwan\'s Nuclear Safety Commission to renew the Kuosheng plant licence and submitted a plan to restart its two units, shut in 2021 and 2023. The regulator will carry out technical reviews and inspections before any restart.'],s:'World Nuclear News'},
+ {img:'https://world-nuclear-news.org/images/articles/radiantnuclear_screenshot_70292.jpg',d:'2026-12-17',r:'w',c:'reactors',u:'https://www.world-nuclear-news.org/articles/first-criticality-for-kaleidos-microreactor',
+  ar:['المفاعل الصغير Kaleidos يبلغ الحرجية','وصل مفاعل Kaleidos من شركة Radiant إلى الحرجية في منصة الاختبار DOME بمختبر أيداهو الوطني، وهو مفاعل غازي عالي الحرارة بوقود TRISO وقدرة نحو 1 ميجاواط كهربائي، والخطوة التالية رفعه إلى القدرة الكاملة.'],
+  en:['Kaleidos microreactor reaches criticality','Radiant\'s Kaleidos microreactor went critical at the DOME test bed at Idaho National Laboratory. The high-temperature gas-cooled unit uses TRISO fuel and is rated at about 1 MWe; next steps include reaching full power.'],s:'World Nuclear News'},
  {img:'https://www.ans.org/file/26379/l/Marvel%20microreactor.jpg',d:'2026-12-18',r:'w',c:'reactors',u:'https://www.ans.org/news/2026-12-18/article-8677/marvel-microreactor-goes-critical/',
   ar:['المفاعل الصغير MARVEL يصل إلى الحرجية في أيداهو','بلغ مفاعل MARVEL التجريبي حالة الحرجية في مختبر أيداهو الوطني الأمريكي، وهو مفاعل مبرَّد بخليط الصوديوم والبوتاسيوم بقدرة حرارية 85 كيلوواط. ومن المقرر إجراء اختبارات تشغيل إضافية قبل الوصول إلى القدرة الكاملة في أواخر 2027.'],
   en:['MARVEL microreactor reaches criticality in Idaho','The MARVEL test microreactor at Idaho National Laboratory went critical, using a sodium-potassium coolant and a design rating of 85 kW thermal. More startup tests follow, with full-power operation targeted for late 2027.'],s:'ANS Nuclear News'},
@@ -77,11 +86,11 @@ const T={
  ar:{tag:'📰 الأخبار',title:['آخر ','الأخبار النووية'],sub:'أبرز الأخبار النووية: مفاعلات جديدة، سياسات، أبحاث، وأخبار السعودية والمنطقة، مع رابط المصدر لكل خبر.',
   all:'الكل',me:'🇸🇦 السعودية والمنطقة',w:'🌍 العالم',src:'المصدر',read:'اقرأ الخبر ←',
   cat:{reactors:'مفاعلات',energy:'طاقة',policy:'سياسات',safe:'ضمانات',waste:'نفايات',industry:'صناعة'},
-  note:'📌 نُحدِّث هذه الصفحة دوريًا. آخر تحديث: 19 ديسمبر 2026. الملخصات مكتوبة بأسلوبنا، والتفاصيل الكاملة في المصدر الأصلي.'},
+  note:'📌 نُحدِّث هذه الصفحة دوريًا. آخر تحديث: 20 ديسمبر 2026. الملخصات مكتوبة بأسلوبنا، والتفاصيل الكاملة في المصدر الأصلي.'},
  en:{tag:'📰 News',title:['Latest ','Nuclear News'],sub:'Key nuclear developments: new reactors, policy, research, plus Saudi and regional news, each with a source link.',
   all:'All',me:'🇸🇦 Saudi & region',w:'🌍 World',src:'Source',read:'Read more →',
   cat:{reactors:'Reactors',energy:'Energy',policy:'Policy',safe:'Safeguards',waste:'Waste',industry:'Industry'},
-  note:'📌 This page is updated periodically. Last update: 19 December 2026. Summaries are our own; full details are in the original source.'}
+  note:'📌 This page is updated periodically. Last update: 20 December 2026. Summaries are our own; full details are in the original source.'}
 };
 const fd=d=>{try{return new Date(d+'T12:00:00').toLocaleDateString(A.LANG==='ar'?'ar-SA-u-ca-gregory-nu-latn':'en-GB',{day:'numeric',month:'long',year:'numeric'});}catch(e){return d;}};
 const card=(n,t)=>{const x=n[A.LANG];return `<article class="ncard${n.img?' has-img':''}" data-r="${n.r}">${n.img?`<a class="n-img" href="${n.u}" target="_blank" rel="noopener"><img src="${n.img}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"></a>`:''}<div class="nm"><span class="tag${n.r==='me'?' me':''}">${t.cat[n.c]}</span><span>${fd(n.d)}</span></div><h3>${x[0]}</h3><p>${x[1]}</p><div class="nm"><span>${t.src}: ${n.s}</span><a href="${n.u}" target="_blank" rel="noopener">${t.read}</a></div></article>`;};
