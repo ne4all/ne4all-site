@@ -16,14 +16,14 @@ const W=2339,H=1654;// A4 landscape @200dpi
 function draw(name,s,t,lang){
  const L=T[lang],ar=lang==='ar',cv=document.createElement('canvas');cv.width=W;cv.height=H;const g=cv.getContext('2d');
  const F=ar?'Tajawal, "Segoe UI", Tahoma, sans-serif':'Tajawal, "Segoe UI", Arial, sans-serif';
- const P='#2189b6',P2='#3ab7ed',GOLD='#b8860b',INK='#152b35',MUT='#5b5570';
+ const P='#5b21b6',P2='#7c3aed',GOLD='#b8860b',INK='#1f1535',MUT='#5b5570';
  g.fillStyle='#ffffff';g.fillRect(0,0,W,H);
  // subtle watermark atom
  g.save();g.translate(W/2,H/2+40);g.globalAlpha=.045;g.strokeStyle=P2;g.lineWidth=14;
  for(const r of [0,60,-60]){g.save();g.rotate(r*Math.PI/180);g.beginPath();g.ellipse(0,0,560,200,0,0,Math.PI*2);g.stroke();g.restore();}
  g.fillStyle=P2;g.beginPath();g.arc(0,0,70,0,Math.PI*2);g.fill();g.restore();
  // borders
- const grd=g.createLinearGradient(0,0,W,H);grd.addColorStop(0,'#22d3ee');grd.addColorStop(.5,'#3ab7ed');grd.addColorStop(1,'#ec4899');
+ const grd=g.createLinearGradient(0,0,W,H);grd.addColorStop(0,'#22d3ee');grd.addColorStop(.5,'#7c3aed');grd.addColorStop(1,'#ec4899');
  g.strokeStyle=grd;g.lineWidth=26;g.strokeRect(50,50,W-100,H-100);
  g.strokeStyle=GOLD;g.lineWidth=4;g.strokeRect(92,92,W-184,H-184);
  g.strokeStyle='rgba(184,134,11,.45)';g.lineWidth=2;g.strokeRect(108,108,W-216,H-216);
@@ -31,7 +31,7 @@ function draw(name,s,t,lang){
  g.fillStyle=GOLD;for(const [x,y] of [[108,108],[W-108,108],[108,H-108],[W-108,H-108]]){g.save();g.translate(x,y);g.rotate(Math.PI/4);g.fillRect(-14,-14,28,28);g.restore();}
  // logo
  const lx=W/2,ly=250;g.save();g.translate(lx,ly);g.lineWidth=7;g.strokeStyle=grd;
- const lg=g.createLinearGradient(-90,0,90,0);lg.addColorStop(0,'#22d3ee');lg.addColorStop(.5,'#55c6f7');lg.addColorStop(1,'#ec4899');g.strokeStyle=lg;
+ const lg=g.createLinearGradient(-90,0,90,0);lg.addColorStop(0,'#22d3ee');lg.addColorStop(.5,'#a855f7');lg.addColorStop(1,'#ec4899');g.strokeStyle=lg;
  for(const r of [0,60,-60]){g.save();g.rotate(r*Math.PI/180);g.beginPath();g.ellipse(0,0,88,34,0,0,Math.PI*2);g.stroke();g.restore();}
  g.fillStyle='#ec4899';g.beginPath();g.arc(0,0,17,0,Math.PI*2);g.fill();g.restore();
  g.textAlign='center';g.textBaseline='alphabetic';g.direction=ar?'rtl':'ltr';
@@ -47,7 +47,7 @@ function draw(name,s,t,lang){
  let fs=128;const nameF=/[؀-ۿ]/.test(name)?'Tajawal, Tahoma, sans-serif':'Tajawal, Arial, sans-serif';
  do{g.font=`800 ${fs}px ${nameF}`;fs-=4;}while(g.measureText(name).width>W-560&&fs>50);
  g.direction=/[؀-ۿ]/.test(name)?'rtl':'ltr';g.fillStyle=P;g.fillText(name,W/2,905);g.direction=ar?'rtl':'ltr';
- const nw=Math.min(g.measureText(name).width+160,W-460);g.strokeStyle='rgba(33,137,182,.35)';g.lineWidth=3;g.beginPath();g.moveTo(W/2-nw/2,945);g.lineTo(W/2+nw/2,945);g.stroke();
+ const nw=Math.min(g.measureText(name).width+160,W-460);g.strokeStyle='rgba(91,33,182,.35)';g.lineWidth=3;g.beginPath();g.moveTo(W/2-nw/2,945);g.lineTo(W/2+nw/2,945);g.stroke();
  const p=Math.round(s/t*100);
  g.fillStyle=INK;g.font=`500 54px ${F}`;g.fillText(L.done,W/2,1050);
  g.fillStyle=MUT;g.font=`600 48px ${F}`;g.fillText(A.tpl(L.score,{s,t,p}),W/2,1130);

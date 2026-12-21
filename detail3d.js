@@ -1,6 +1,6 @@
 /* ===== Inside views of plant components (3D) ===== */
 (function(A){
-function base(st){const T=THREE,S=st.scene;S.background=A.tex.sky(A.isDark&&!A.isDark()?['#dfe7f3','#eef2f9','#f7f9fc']:['#081318','#102833','#1a3744']);
+function base(st){const T=THREE,S=st.scene;S.background=A.tex.sky(A.isDark&&!A.isDark()?['#dfe7f3','#eef2f9','#f7f9fc']:['#0b0818','#1a1033','#2a1a44']);
  S.add(new T.HemisphereLight(0xdfe6ff,0x251c33,0.75));const d=new T.DirectionalLight(0xffffff,0.9);d.position.set(6,10,8);S.add(d);
  const fl=new T.Mesh(new T.CircleGeometry(14,64),new T.MeshStandardMaterial({color:0x1d1830,roughness:0.9}));fl.rotation.x=-Math.PI/2;S.add(fl);
  const gr=new T.GridHelper(28,28,0x3b2f5c,0x2a2244);gr.position.y=0.01;S.add(gr);}
