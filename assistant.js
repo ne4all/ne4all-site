@@ -78,7 +78,7 @@ async function ask(text){text=(text||'').trim();if(!text||busy)return;const t=TX
 })(APP);
 /* ===== Assistant button at the top, next to the language button ===== */
 (function(A){
-const ICO='<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>';
+const ICO='<svg viewBox="0 0 32 32" width="24" height="24" fill="none" aria-hidden="true" class="ai-ico"><ellipse cx="16" cy="16" rx="14.5" ry="6" stroke="currentColor" stroke-width="1.2" opacity=".55" transform="rotate(-30 16 16)"/><circle cx="16" cy="16" r="9" fill="var(--surf,#fff)" stroke="currentColor" stroke-width="1.6"/><circle cx="27.6" cy="9.6" r="2" fill="currentColor"/><text x="16" y="19.6" text-anchor="middle" font-size="10" font-weight="800" font-family="Tajawal,Arial,sans-serif" fill="currentColor" direction="ltr">AI</text></svg>';
 function lbl(){return A.LANG==='ar'?'المساعد النووي':'Nuclear assistant';}
 function set(b){b.innerHTML=ICO+`<span>${lbl()}</span>`;b.setAttribute('aria-label',lbl());}
 function mk(id){const b=document.createElement('button');b.type='button';b.id=id;b.className='ai-top';set(b);b.onclick=()=>{const t=document.getElementById('aiTab');if(t)t.click();};return b;}

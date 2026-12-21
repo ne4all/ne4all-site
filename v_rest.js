@@ -99,9 +99,19 @@ A.V.tools={
 };
 
 /* ===== QUIZ ===== */
+/* multiple-choice versions of some home myths (index = myth position) */
+const MCQ_AR={0:['لماذا لا يمكن أن ينفجر المفاعل النووي كالقنبلة النووية؟',['لأن جدران المفاعل سميكة جدًا','لأن وقود المفاعل مخصّب بنسبة 3 إلى 5% فقط، والقنبلة تحتاج نحو 90%','لأن المفاعل لا يحتوي على يورانيوم','لأن المفاعل يعمل تحت الماء'],1],
+ 2:['ما الذي يجعل الشيء مشعًّا؟',['تصويره بالأشعة السينية','تعقيمه بالإشعاع','وجود المادة المشعة نفسها عليه أو داخله (التلوث)','وضعه بجانب جهاز طبي'],2],
+ 4:['أين تقع الطاقة النووية من حيث عدد الوفيات لكل وحدة طاقة منتجة؟',['من أخطر المصادر، أخطر من الفحم','بين أكثر المصادر أمانًا، قريبًا من الرياح والشمس','في منتصف القائمة مع النفط','لا توجد دراسات تقارن ذلك'],1],
+ 6:['إذا ضاعفت المسافة عن مصدر إشعاع نقطي، كم تصبح الجرعة تقريبًا؟',['الضعف','لا تتغير','النصف','الربع'],3]};
+const MCQ_EN={0:['Why can a nuclear reactor not explode like a nuclear bomb?',['Because its walls are very thick','Because reactor fuel is enriched to only 3–5%, while a bomb needs about 90%','Because a reactor contains no uranium','Because the reactor runs under water'],1],
+ 2:['What makes an object radioactive?',['Taking an X-ray of it','Sterilising it with radiation','Radioactive material itself being on or inside it (contamination)','Placing it next to a medical device'],2],
+ 4:['Where does nuclear power rank in deaths per unit of energy produced?',['Among the most dangerous, worse than coal','Among the safest, close to wind and solar','In the middle, with oil','No studies compare this'],1],
+ 6:['If you double your distance from a point radiation source, the dose becomes about…',['Double','Unchanged','Half','A quarter'],3]};
+
 A.V.quiz={
  html(C){const Q=C.quiz;return `<section><div class="wrap">${A.sh(Q.tag,Q.title,Q.sub)}<div class="panel qz" id="qz"></div></div></section>`;},
- init(C){const Q0=C.quiz,H=C.home,ask=A.LANG==='ar'?'حقيقة أم خرافة؟':'Fact or myth?',Q=Object.assign({},Q0,{items:H.myths.map(m=>[`«${m[0]}»<small style="display:block;margin-top:6px;color:var(--mut);font-size:.9rem">${ask}</small>`,[H.T,H.F],m[1]?0:1,m[2]])}),el=document.getElementById('qz');let i=0,score=0,ans=false;
+ init(C){const Q0=C.quiz,H=C.home,ask=A.LANG==='ar'?'حقيقة أم خرافة؟':'Fact or myth?',MC=A.LANG==='ar'?MCQ_AR:MCQ_EN,Q=Object.assign({},Q0,{items:H.myths.map((m,k)=>MC[k]?[MC[k][0],MC[k][1],MC[k][2],m[2]]:[`«${m[0]}»<small style="display:block;margin-top:6px;color:var(--mut);font-size:.9rem">${ask}</small>`,[H.T,H.F],m[1]?0:1,m[2]])}),el=document.getElementById('qz');let i=0,score=0,ans=false;
   function render(){if(i>=Q.items.length){const p=score/Q.items.length,m=p<0.4?0:p<0.7?1:p<0.95?2:3;el.innerHTML=`<div style="text-align:center"><small style="color:var(--mut)">${Q.result}</small><div class="score gt">${score} / ${Q.items.length}</div><p style="font-size:1.1rem;margin:10px 0 18px">${Q.msgs[m]}</p><button class="btn pri" id="qAgain">${Q.again}</button>${A.certHTML?A.certHTML(score,Q.items.length):''}</div>`;document.getElementById('qAgain').onclick=()=>{i=0;score=0;render();};if(A.certInit)A.certInit(score,Q.items.length);return;}
    const it=Q.items[i];ans=false;el.innerHTML=`<div class="qprog"><i style="width:${i/Q.items.length*100}%"></i></div><small style="color:var(--mut)">${Q.q} ${i+1} ${Q.of} ${Q.items.length}</small><div class="q">${it[0]}</div>${it[1].map((o,j)=>`<button class="opt" data-j="${j}">${o}</button>`).join('')}<div id="qExp"></div>`;
    el.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(ans)return;ans=true;const j=+b.dataset.j;if(j===it[2])score++;el.querySelectorAll('.opt').forEach(x=>{const k=+x.dataset.j;if(k===it[2])x.classList.add('ok');else if(k===j)x.classList.add('bad');});

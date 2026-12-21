@@ -2,12 +2,12 @@
 (function(A){
 const T={
  ar:{box:'🎓 مبروك! تستحق شهادة إتمام',hint:'اكتب اسمك كما تريد أن يظهر في الشهادة:',ph:'الاسم الكامل',pdf:'⬇️ تحميل الشهادة PDF',png:'🖼️ تحميل كصورة',need:'اكتب اسمك أولًا',
-  low:'للحصول على شهادة الإتمام تحتاج 70٪ أو أكثر. أعد المحاولة!',
+  low:'للحصول على شهادة الإتمام تحتاج 7 إجابات صحيحة على الأقل من 8. أعد المحاولة!',
   title:'شهادة إتمام',sub:'CERTIFICATE OF COMPLETION',certify:'تشهد منصة NE for All · النووية للجميع بأن',
   done:'قد أتمّ بنجاح اختبار «أساسيات العلوم النووية»',score:'بنتيجة {s} من {t} ({p}٪)',grade:['جيد جدًا','ممتاز','ممتاز مع مرتبة الشرف'],gl:'التقدير',
   date:'التاريخ',id:'رقم الشهادة',sign:'عبدالمجيد عبدالله آل جحني',signR:'مؤسس المنصة',site:'NE for All · منصة تعليمية مستقلة للعلوم النووية',file:'NE4All-Certificate'},
  en:{box:'🎓 Congratulations! You earned a certificate',hint:'Type your name as it should appear on the certificate:',ph:'Full name',pdf:'⬇️ Download PDF certificate',png:'🖼️ Download as image',need:'Please enter your name first',
-  low:'You need 70% or more to earn the completion certificate. Try again!',
+  low:'You need at least 7 correct answers out of 8 to earn the certificate. Try again!',
   title:'Certificate of Completion',sub:'شهادة إتمام',certify:'NE for All certifies that',
   done:'has successfully completed the “Nuclear Science Fundamentals” quiz',score:'with a score of {s} out of {t} ({p}%)',grade:['Very good','Excellent','Excellent with honors'],gl:'Grade',
   date:'Date',id:'Certificate No.',sign:'Abdulmajeed Abdullah Al Jahni',signR:'Founder',site:'NE for All · An independent educational platform for nuclear science',file:'NE4All-Certificate'}
@@ -90,7 +90,7 @@ function pdfFromJpeg(jpg,iw,ih){
  return new Blob(parts,{type:'application/pdf'});
 }
 async function save(blob,name){try{if(window.claude&&window.claude.use){const d=await window.claude.use('downloads');if(d){await d.save({filename:name,data:blob});return;}}}catch(e){if(e&&e.code==='declined')return;}const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{a.remove();URL.revokeObjectURL(u);},4000);}
-A.certHTML=function(s,t){const L=T[A.LANG];if(s/t<0.7)return `<p class="cert-low">${L.low}</p>`;
+A.certHTML=function(s,t){const L=T[A.LANG];if(s<t-1)return `<p class="cert-low">${L.low}</p>`;
  return `<div class="cert-box"><h3>${L.box}</h3><p>${L.hint}</p><input id="certName" maxlength="60" placeholder="${L.ph}" autocomplete="name"><div class="cert-btns"><button class="btn pri" id="certPdf">${L.pdf}</button><button class="btn" id="certPng">${L.png}</button></div><div id="certPrev"></div></div>`;};
 A.certInit=function(s,t){const L=T[A.LANG],inp=document.getElementById('certName');if(!inp)return;
  const go=async kind=>{const name=inp.value.trim().replace(/\s+/g,' ');if(!name){inp.placeholder=L.need;inp.classList.add('err');inp.focus();return;}inp.classList.remove('err');
