@@ -74,11 +74,11 @@ A.V.tools={
    $('rLabel').textContent=lab;$('rVal').textContent=val;$('rSteps').innerHTML=st.map(s=>'<div>'+s+'</div>').join('');$('decayCanvas').style.display=curve?'block':'none';draw();
   }
   function draw(){const cv=$('decayCanvas');if(!curve||!A.visible(cv))return;const {ctx,w,h}=A.fitCanvas(cv);ctx.clearRect(0,0,w,h);
-   const pad=28,maxH=Math.max(5,Math.ceil((curve.m||0)+1));ctx.strokeStyle=A.CV().grid;ctx.fillStyle=A.CV().mut;ctx.font='10px Inter, sans-serif';ctx.textAlign='center';ctx.lineWidth=1;
+   const pad=28,maxH=Math.max(5,Math.ceil((curve.m||0)+1));ctx.strokeStyle=A.CV().grid;ctx.fillStyle=A.CV().mut;ctx.font='10px Tajawal, sans-serif';ctx.textAlign='center';ctx.lineWidth=1;
    const X=k=>pad+(k/maxH)*(w-pad*1.5),Yp=v=>10+(1-v)*(h-pad-10);
    for(let i=0;i<=maxH;i++){ctx.beginPath();ctx.moveTo(X(i),10);ctx.lineTo(X(i),h-pad);ctx.stroke();ctx.fillText(i+'T½',X(i),h-10);}
    ctx.textAlign='left';[1,.5,.25].forEach(v=>{ctx.beginPath();ctx.moveTo(pad,Yp(v));ctx.lineTo(w,Yp(v));ctx.stroke();ctx.fillText(Math.round(v*100)+'%',2,Yp(v)+3);});
-   const lg=ctx.createLinearGradient(pad,0,w,0);lg.addColorStop(0,'#22d3ee');lg.addColorStop(.5,'#a855f7');lg.addColorStop(1,'#ec4899');ctx.strokeStyle=lg;ctx.lineWidth=3;ctx.beginPath();for(let i=0;i<=200;i++){const k=i/200*maxH;i?ctx.lineTo(X(k),Yp(Math.pow(.5,k))):ctx.moveTo(X(k),Yp(1));}ctx.stroke();
+   const lg=ctx.createLinearGradient(pad,0,w,0);lg.addColorStop(0,'#22d3ee');lg.addColorStop(.5,'#55c6f7');lg.addColorStop(1,'#ec4899');ctx.strokeStyle=lg;ctx.lineWidth=3;ctx.beginPath();for(let i=0;i<=200;i++){const k=i/200*maxH;i?ctx.lineTo(X(k),Yp(Math.pow(.5,k))):ctx.moveTo(X(k),Yp(1));}ctx.stroke();
    if(isFinite(curve.m)){ctx.fillStyle='#fbbf24';ctx.shadowColor='#fbbf24';ctx.shadowBlur=12;ctx.beginPath();ctx.arc(X(curve.m),Yp(Math.pow(.5,curve.m)),6,0,7);ctx.fill();ctx.shadowBlur=0;}}
   pickIso();
   // protection
@@ -101,7 +101,7 @@ A.V.tools={
 /* ===== QUIZ ===== */
 A.V.quiz={
  html(C){const Q=C.quiz;return `<section><div class="wrap">${A.sh(Q.tag,Q.title,Q.sub)}<div class="panel qz" id="qz"></div></div></section>`;},
- init(C){const Q=C.quiz,el=document.getElementById('qz');let i=0,score=0,ans=false;
+ init(C){const Q0=C.quiz,H=C.home,ask=A.LANG==='ar'?'حقيقة أم خرافة؟':'Fact or myth?',Q=Object.assign({},Q0,{items:H.myths.map(m=>[`«${m[0]}»<small style="display:block;margin-top:6px;color:var(--mut);font-size:.9rem">${ask}</small>`,[H.T,H.F],m[1]?0:1,m[2]])}),el=document.getElementById('qz');let i=0,score=0,ans=false;
   function render(){if(i>=Q.items.length){const p=score/Q.items.length,m=p<0.4?0:p<0.7?1:p<0.95?2:3;el.innerHTML=`<div style="text-align:center"><small style="color:var(--mut)">${Q.result}</small><div class="score gt">${score} / ${Q.items.length}</div><p style="font-size:1.1rem;margin:10px 0 18px">${Q.msgs[m]}</p><button class="btn pri" id="qAgain">${Q.again}</button>${A.certHTML?A.certHTML(score,Q.items.length):''}</div>`;document.getElementById('qAgain').onclick=()=>{i=0;score=0;render();};if(A.certInit)A.certInit(score,Q.items.length);return;}
    const it=Q.items[i];ans=false;el.innerHTML=`<div class="qprog"><i style="width:${i/Q.items.length*100}%"></i></div><small style="color:var(--mut)">${Q.q} ${i+1} ${Q.of} ${Q.items.length}</small><div class="q">${it[0]}</div>${it[1].map((o,j)=>`<button class="opt" data-j="${j}">${o}</button>`).join('')}<div id="qExp"></div>`;
    el.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(ans)return;ans=true;const j=+b.dataset.j;if(j===it[2])score++;el.querySelectorAll('.opt').forEach(x=>{const k=+x.dataset.j;if(k===it[2])x.classList.add('ok');else if(k===j)x.classList.add('bad');});

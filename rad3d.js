@@ -2,10 +2,10 @@
 (function(A){
 function signTex(ar){const c=document.createElement('canvas');c.width=512;c.height=640;const x=c.getContext('2d');
  x.fillStyle='#f6c90e';x.fillRect(0,0,512,640);x.fillStyle='#111';x.fillRect(0,0,512,150);
- x.fillStyle='#f6c90e';x.font='bold 64px IBM Plex Sans Arabic, Inter, sans-serif';x.textAlign='center';x.fillText(ar?'تحذير':'CAUTION',256,100);
+ x.fillStyle='#f6c90e';x.font='bold 64px Tajawal, Tajawal, sans-serif';x.textAlign='center';x.fillText(ar?'تحذير':'CAUTION',256,100);
  x.fillStyle='#111';const cx=256,cy=330,R=130;for(let i=0;i<3;i++){x.beginPath();x.moveTo(cx,cy);x.arc(cx,cy,R,i*2.094-0.52-Math.PI/2,i*2.094+0.52-Math.PI/2);x.fill();}
  x.fillStyle='#f6c90e';x.beginPath();x.arc(cx,cy,40,0,7);x.fill();x.fillStyle='#111';x.beginPath();x.arc(cx,cy,28,0,7);x.fill();
- x.font='bold 46px IBM Plex Sans Arabic, Inter, sans-serif';x.fillText(ar?'منطقة إشعاعية':'RADIATION AREA',256,560);
+ x.font='bold 46px Tajawal, Tajawal, sans-serif';x.fillText(ar?'منطقة إشعاعية':'RADIATION AREA',256,560);
  const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;return t;}
 function floorTex(){const c=document.createElement('canvas');c.width=c.height=512;const x=c.getContext('2d');x.fillStyle='#c9ccd1';x.fillRect(0,0,512,512);
  for(let i=0;i<9000;i++){const v=185+Math.random()*40|0;x.fillStyle=`rgba(${v},${v},${v+3},.25)`;x.fillRect(Math.random()*512,Math.random()*512,2,2);}
@@ -106,8 +106,8 @@ A.rad3d=function(container,K){
  const hitBox=new T.Mesh(new T.BoxGeometry(0.8,2,0.8),new T.MeshBasicMaterial({visible:false}));hitBox.position.y=1;person.add(hitBox);
  st.canvas.addEventListener('pointerdown',e=>{const r=st.canvas.getBoundingClientRect();mouse.set(((e.clientX-r.left)/r.width)*2-1,-((e.clientY-r.top)/r.height)*2+1);ray.setFromCamera(mouse,st.camera);if(ray.intersectObject(hitBox,false).length)dragging=true;});
  // particles
- const N=640,pg=new T.BufferGeometry(),pos=new Float32Array(N*3),cols=new Float32Array(N*3);pg.setAttribute('position',new T.BufferAttribute(pos,3));pg.setAttribute('color',new T.BufferAttribute(cols,3));const scCol=new T.Color(0xf97316),PCOL={alpha:'#ec4899',beta:'#a855f7',gamma:'#4f46e5',neutron:'#0891b2'};
- const dc=document.createElement('canvas');dc.width=dc.height=32;{const x=dc.getContext('2d');x.fillStyle='rgba(20,20,30,.55)';x.beginPath();x.arc(16,16,14,0,7);x.fill();x.fillStyle='#fff';x.beginPath();x.arc(16,16,11,0,7);x.fill();}
+ const N=640,pg=new T.BufferGeometry(),pos=new Float32Array(N*3),cols=new Float32Array(N*3);pg.setAttribute('position',new T.BufferAttribute(pos,3));pg.setAttribute('color',new T.BufferAttribute(cols,3));const scCol=new T.Color(0xf97316),PCOL={alpha:'#ec4899',beta:'#55c6f7',gamma:'#46b5e5',neutron:'#0891b2'};
+ const dc=document.createElement('canvas');dc.width=dc.height=32;{const x=dc.getContext('2d');x.fillStyle='rgba(20,27,30,.55)';x.beginPath();x.arc(16,16,14,0,7);x.fill();x.fillStyle='#fff';x.beginPath();x.arc(16,16,11,0,7);x.fill();}
  const PR=Math.min(2,window.devicePixelRatio||1),pMat=new T.PointsMaterial({color:0xffffff,vertexColors:true,size:4.5,sizeAttenuation:false,map:new T.CanvasTexture(dc),transparent:true,alphaTest:0.1,depthWrite:false});const pts=new T.Points(pg,pMat);pts.frustumCulled=false;S.add(pts);
  const Pp=[];for(let i=0;i<N;i++)Pp.push({x:0,y:-10,z:0,vx:0,vy:0,vz:0,alive:false,passed:false,sc:false});
  const col=new T.Color();
