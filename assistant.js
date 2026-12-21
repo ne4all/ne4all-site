@@ -76,3 +76,13 @@ async function ask(text){text=(text||'').trim();if(!text||busy)return;const t=TX
  catch(e){const code=e&&e.code;if(code==='not_granted'){ready=null;bot.content='';msgs.pop();}else bot.content=code==='rate_limited'?t.busy:t.err;}
  busy=false;draw();}
 })(APP);
+/* ===== Assistant button at the top, next to the language button ===== */
+(function(A){
+const ICO='<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>';
+function lbl(){return A.LANG==='ar'?'المساعد النووي':'Nuclear assistant';}
+function set(b){b.innerHTML=ICO+`<span>${lbl()}</span>`;b.setAttribute('aria-label',lbl());}
+function mk(id){const b=document.createElement('button');b.type='button';b.id=id;b.className='ai-top';set(b);b.onclick=()=>{const t=document.getElementById('aiTab');if(t)t.click();};return b;}
+function ensure(){[['langBtn','aiTopS'],['langBtnM','aiTopM']].forEach(([lb,id])=>{const l=document.getElementById(lb);if(!l)return;let b=document.getElementById(id);if(!b){b=mk(id);l.insertAdjacentElement('afterend',b);}else set(b);});}
+const s0=A.shell;if(s0)A.shell=function(){const o=s0.apply(this,arguments);try{ensure();}catch(e){}return o;};
+if(document.readyState!=='loading')setTimeout(ensure,0);else document.addEventListener('DOMContentLoaded',()=>setTimeout(ensure,0));
+})(APP);

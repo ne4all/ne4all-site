@@ -1190,3 +1190,16 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,.o
 button:active,.opt:active,.nx-c:active,.ft-c:active{border-color:var(--sel)!important}
 .nx-c.nx-cert{border:1.5px solid var(--sel);background:var(--selbg)}
 .myth-cta{text-align:center;margin-top:22px}
+/* assistant moved to the top bar */
+.ai-tab{display:none!important}
+
+.side-in .ai-top{display:flex;align-items:center;justify-content:center;gap:6px;width:100%}
+.langbtn:focus-visible,.langbtn:active,.ai-top:active{border-color:var(--sel)!important}
+.card:active,.flip:active,.ft-c:hover,.nx-c:hover,.wn-it:hover,.opt:hover,.chip:hover{border-color:var(--sel)!important}
+.opt.sel,.opt:focus{border-color:var(--sel)!important}
+.ai-top{display:inline-flex;align-items:center;gap:6px;padding:6px 14px;border-radius:999px;border:1px solid var(--line2,var(--line));background:var(--surf2,transparent);color:var(--ink,var(--txt));font-family:inherit;font-weight:700;font-size:.85rem;cursor:pointer;white-space:nowrap}
+.ai-top:hover,.ai-top:active,.ai-top.on{border-color:var(--sel)!important;color:var(--txt)}
+.ai-top svg{color:var(--sel)}
+#side .ai-top{width:100%;justify-content:center;margin-top:6px}
+nav .mtop .ai-top{padding:6px 9px}
+nav .mtop .ai-top span{display:none}
