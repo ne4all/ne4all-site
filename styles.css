@@ -1201,3 +1201,15 @@ nav .mtop .ai-top span{display:none}
 .btn.pri,.ft-go,#aiSend{background:#111111!important;color:#FFFFFF!important;border:1.5px solid #111111!important;-webkit-text-fill-color:#FFFFFF!important}
 .btn.pri:hover,.ft-go:hover,#aiSend:hover{background:#000000!important}
 [data-theme=dark] .btn.pri,.hero .btn.pri,.home-hero .btn.pri,section[class*=hero] .btn.pri{border-color:rgba(255,255,255,.55)!important}
+/* ===== Dec 2026 (v4): simple, theme-aware states ===== */
+/* buttons: normal look per theme (no solid black) */
+.btn.pri,.ft-go,#aiSend{background:var(--surf)!important;color:var(--txt)!important;-webkit-text-fill-color:currentColor!important;border:1.5px solid var(--sel)!important}
+.btn.pri:hover,.ft-go:hover,#aiSend:hover{background:var(--surf)!important;text-decoration:underline;text-underline-offset:4px}
+.hero .btn,.hero .btn.pri{background:transparent!important;color:#FFFFFF!important;border:1.5px solid rgba(255,255,255,.85)!important}
+.hero .btn:hover{text-decoration:underline;text-underline-offset:4px}
+/* hover: no dark fill, just an underline (links) or the edge (boxes) */
+#side a:hover,#navlinks a:hover,.links a:hover,.sg-t:hover,.sr-it:hover{background:transparent!important;color:var(--txt)!important}
+#side a:hover,#navlinks a:hover,.links a:hover{text-decoration:underline;text-underline-offset:5px}
+.langbtn:hover,.ai-top:hover{background:transparent!important}
+/* selected stays: edge only, black in light mode, white in dark mode */
+#navlinks a.on{text-decoration:none}
