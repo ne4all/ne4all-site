@@ -1,7 +1,19 @@
 /* ===== NEWS ===== */
 (function(A){
-// r: me = Saudi / Arab region, w = world. Updated: 20 Dec 2026
+// r: me = Saudi / Arab region, w = world. Updated: 21 Dec 2026
 const N=[
+ {img:'https://photo-cdn.urdupoint.com/media/2026/12/_1/1200x630/pic_1797786912_9587b.jpg',d:'2026-12-20',r:'me',c:'energy',u:'https://www.urdupoint.com/arabic/story/2316436.html',
+  ar:['مدينة الملك عبدالله للطاقة الذرية والمتجددة تعرض دراسة لتحلية المياه بالطاقة النووية','شاركت المدينة في مؤتمر الابتكار في استدامة المياه برابغ بجلسة حوارية عن استخدام الطاقة النووية في التحلية، وعرضت نتائج تقرير فني مشترك مع الهيئة السعودية للمياه يقيّم خيارات التحلية النووية تقنيًا واقتصاديًا وفق الظروف المحلية.'],
+  en:['K.A.CARE presents study on nuclear-powered desalination','At the water sustainability innovation conference in Rabigh, K.A.CARE took part in a panel on using nuclear energy for desalination and shared findings of a joint preliminary technical and economic report with the Saudi Water Authority on nuclear desalination options suited to local conditions.'],s:'SPA'},
+ {img:'https://media.assettype.com/gulfnews%2F2024-11-18%2Fz4q0gj4b%2FBarakah_17fbaefb932_original_ratio.jpg?w=1200&ar=40%3A21&auto=format%2Ccompress&ogImage=true&mode=crop&enlarge=true&overlay=false&overlay_position=bottom&overlay_width=100',d:'2026-12-18',r:'me',c:'safe',u:'https://gulfnews.com/uae/abu-dhabi/adcmc-conducts-annual-uae-barakah-exercise-2026-1.500788295',
+  ar:['الإمارات تجري تمرين الطوارئ السنوي في محطة براكة','نفّذ مركز أبوظبي لإدارة الطوارئ والأزمات والكوارث تمرينًا يحاكي حالة طارئة في محطة براكة للطاقة النووية بمشاركة الهيئة الاتحادية للرقابة النووية ومؤسسة الإمارات للطاقة النووية و35 جهة أخرى، لاختبار منظومة الاستجابة الوطنية والانتقال إلى مرحلة التعافي.'],
+  en:['UAE holds annual Barakah emergency exercise','Abu Dhabi\'s emergency management centre ran a simulated emergency at the Barakah nuclear plant with FANR, ENEC and 35 other entities, testing the national radiological response system, coordination and the shift from response to recovery.'],s:'Gulf News'},
+ {img:'https://world-nuclear-news.org/images/articles/Xe-100-four-pack-plant-rendering-(X-energy)_23223.jpg',d:'2026-12-18',r:'w',c:'reactors',u:'https://world-nuclear-news.org/articles/us-data-centre-developer-to-evaluate-xe-100-deployment',
+  ar:['مطوّر مراكز بيانات أمريكي يدرس نشر مفاعلات Xe-100','أبرمت شركة Tract شراكة مع X-energy لدراسة إنشاء ما يصل إلى 24 مفاعلًا من طراز Xe-100 المبرّد بالهيليوم في غرب الولايات المتحدة، ضمن محطتين قد تصل قدرة كل منهما إلى 960 ميغاواط كهربائي.'],
+  en:['US data centre developer to evaluate Xe-100 reactors','Tract has partnered with X-energy to explore up to 24 helium-cooled Xe-100 reactors in the western US, in two plants of up to 960 MWe each, with air-cooled condensers that cut water use.'],s:'World Nuclear News'},
+ {img:'https://world-nuclear-news.org/images/articles/TVO-Westinghouse-15-12-2026-(Westinghouse)_43573.jpg',d:'2026-12-18',r:'w',c:'industry',u:'https://world-nuclear-news.org/articles/tvo-westinghouse-sign-long-term-atlas-fuel-contract',
+  ar:['عقد طويل الأجل لتزويد مفاعل أولكيلوتو 3 الفنلندي بالوقود','وقّعت شركة TVO الفنلندية عقدًا مع وستنغهاوس لتوريد وقود ATLAS لمفاعل أولكيلوتو 3 حتى عام 2037، بعد تحميل أولى مجمعات الاختبار في المفاعل خلال صيانة أكتوبر.'],
+  en:['TVO signs long-term ATLAS fuel deal for Olkiluoto 3','Finland\'s TVO contracted Westinghouse to supply ATLAS fuel, made in Sweden, to the Olkiluoto 3 EPR until 2037, after lead test assemblies were loaded during the October outage.'],s:'World Nuclear News'},
  {img:'https://ajel.sa/cdn-cgi/image/width=1200,height=675,fit=cover,gravity=auto,format=jpeg/https://cdn.ajel.sa/articles/2026-12/template-person-1-1797687721518-QrQEk5tw.jpg',d:'2026-12-19',r:'me',c:'safe',u:'https://ajel.sa/local/fmb444zve',
   ar:['الرقابة النووية: معاهدة عدم الانتشار تكفل الاستخدام السلمي','أوضحت هيئة الرقابة النووية والإشعاعية أن حق الدول في الحصول على التقنية النووية السلمية مرتبط بالتزامها بسلمية أنشطتها، وأن الوكالة الدولية للطاقة الذرية تتحقق من ذلك عبر اتفاقيات الضمانات الشاملة.'],
   en:['NRRC: the NPT secures access to peaceful nuclear technology','Saudi Arabia\'s Nuclear and Radiological Regulatory Commission said a state\'s right to peaceful nuclear technology is tied to keeping its activities peaceful, with the IAEA verifying this through comprehensive safeguards agreements.'],s:'Ajel / NRRC'},
@@ -86,11 +98,11 @@ const T={
  ar:{tag:'📰 الأخبار',title:['آخر ','الأخبار النووية'],sub:'أبرز الأخبار النووية: مفاعلات جديدة، سياسات، أبحاث، وأخبار السعودية والمنطقة، مع رابط المصدر لكل خبر.',
   all:'الكل',me:'🇸🇦 السعودية والمنطقة',w:'🌍 العالم',src:'المصدر',read:'اقرأ الخبر ←',
   cat:{reactors:'مفاعلات',energy:'طاقة',policy:'سياسات',safe:'ضمانات',waste:'نفايات',industry:'صناعة'},
-  note:'📌 نُحدِّث هذه الصفحة دوريًا. آخر تحديث: 20 ديسمبر 2026. الملخصات مكتوبة بأسلوبنا، والتفاصيل الكاملة في المصدر الأصلي.'},
+  note:'📌 نُحدِّث هذه الصفحة دوريًا. آخر تحديث: 21 ديسمبر 2026. الملخصات مكتوبة بأسلوبنا، والتفاصيل الكاملة في المصدر الأصلي.'},
  en:{tag:'📰 News',title:['Latest ','Nuclear News'],sub:'Key nuclear developments: new reactors, policy, research, plus Saudi and regional news, each with a source link.',
   all:'All',me:'🇸🇦 Saudi & region',w:'🌍 World',src:'Source',read:'Read more →',
   cat:{reactors:'Reactors',energy:'Energy',policy:'Policy',safe:'Safeguards',waste:'Waste',industry:'Industry'},
-  note:'📌 This page is updated periodically. Last update: 20 December 2026. Summaries are our own; full details are in the original source.'}
+  note:'📌 This page is updated periodically. Last update: 21 December 2026. Summaries are our own; full details are in the original source.'}
 };
 const fd=d=>{try{return new Date(d+'T12:00:00').toLocaleDateString(A.LANG==='ar'?'ar-SA-u-ca-gregory-nu-latn':'en-GB',{day:'numeric',month:'long',year:'numeric'});}catch(e){return d;}};
 const card=(n,t)=>{const x=n[A.LANG];return `<article class="ncard${n.img?' has-img':''}" data-r="${n.r}">${n.img?`<a class="n-img" href="${n.u}" target="_blank" rel="noopener"><img src="${n.img}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"></a>`:''}<div class="nm"><span class="tag${n.r==='me'?' me':''}">${t.cat[n.c]}</span><span>${fd(n.d)}</span></div><h3>${x[0]}</h3><p>${x[1]}</p><div class="nm"><span>${t.src}: ${n.s}</span><a href="${n.u}" target="_blank" rel="noopener">${t.read}</a></div></article>`;};
