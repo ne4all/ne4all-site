@@ -106,8 +106,8 @@ A.rad3d=function(container,K){
  const hitBox=new T.Mesh(new T.BoxGeometry(0.8,2,0.8),new T.MeshBasicMaterial({visible:false}));hitBox.position.y=1;person.add(hitBox);
  st.canvas.addEventListener('pointerdown',e=>{const r=st.canvas.getBoundingClientRect();mouse.set(((e.clientX-r.left)/r.width)*2-1,-((e.clientY-r.top)/r.height)*2+1);ray.setFromCamera(mouse,st.camera);if(ray.intersectObject(hitBox,false).length)dragging=true;});
  // particles
- const N=640,pg=new T.BufferGeometry(),pos=new Float32Array(N*3),cols=new Float32Array(N*3);pg.setAttribute('position',new T.BufferAttribute(pos,3));pg.setAttribute('color',new T.BufferAttribute(cols,3));const scCol=new T.Color(0xf97316),PCOL={alpha:'#ec4899',beta:'#a855f7',gamma:'#4f46e5',neutron:'#0891b2'};
- const dc=document.createElement('canvas');dc.width=dc.height=32;{const x=dc.getContext('2d');x.fillStyle='rgba(20,20,30,.55)';x.beginPath();x.arc(16,16,14,0,7);x.fill();x.fillStyle='#fff';x.beginPath();x.arc(16,16,11,0,7);x.fill();}
+ const N=640,pg=new T.BufferGeometry(),pos=new Float32Array(N*3),cols=new Float32Array(N*3);pg.setAttribute('position',new T.BufferAttribute(pos,3));pg.setAttribute('color',new T.BufferAttribute(cols,3));const scCol=new T.Color(0xf97316),PCOL={alpha:'#9a9a9a',beta:'#a6a6a6',gamma:'#969696',neutron:'#0891b2'};
+ const dc=document.createElement('canvas');dc.width=dc.height=32;{const x=dc.getContext('2d');x.fillStyle='rgba(25,25,25,.55)';x.beginPath();x.arc(16,16,14,0,7);x.fill();x.fillStyle='#fff';x.beginPath();x.arc(16,16,11,0,7);x.fill();}
  const PR=Math.min(2,window.devicePixelRatio||1),pMat=new T.PointsMaterial({color:0xffffff,vertexColors:true,size:4.5,sizeAttenuation:false,map:new T.CanvasTexture(dc),transparent:true,alphaTest:0.1,depthWrite:false});const pts=new T.Points(pg,pMat);pts.frustumCulled=false;S.add(pts);
  const Pp=[];for(let i=0;i<N;i++)Pp.push({x:0,y:-10,z:0,vx:0,vy:0,vz:0,alive:false,passed:false,sc:false});
  const col=new T.Color();

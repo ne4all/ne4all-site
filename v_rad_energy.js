@@ -43,7 +43,7 @@ A.V.radiation={
   const PS=()=>{const t=S.type,sh=S.shield;if(t==='gamma')return sh==='pb'?0.3:0.8;if(t==='neutron')return sh==='pb'?0.7:sh==='al'?0.6:0.85;if(t==='beta')return sh==='pb'?0.5:0.3;return 0;};
   const fmtL=c=>c<1?(c*10).toFixed(c<0.1?2:1).replace(/\.?0+$/,'')+' mm':(c<10?c.toFixed(1).replace(/\.0$/,''):Math.round(c))+' cm';
   const pct=v=>v>=0.1?String(Math.round(v*100)):v>=0.0001?(v*100).toPrecision(2):'<0.01';
-  const COL={alpha:'#f472b6',beta:'#c084fc',gamma:'#818cf8',neutron:'#67e8f9'};
+  const COL={alpha:'#b3b3b3',beta:'#c0c0c0',gamma:'#bcbcbc',neutron:'#67e8f9'};
   const DMIN=0.05,DMAX=10,s2d=v=>DMIN*Math.pow(DMAX/DMIN,v/1000),d2s=d=>1000*Math.log(d/DMIN)/Math.log(DMAX/DMIN);
   function rate(){const d=S.d,t=S.type,tr=T0();if(t==='alpha')return d<=0.06?STR.alpha*tr:0;let r=STR[t]/(d*d)*tr;if(t==='beta'){if(d>3)r=0;else r*=Math.max(0,1-d/3);}return r;}
   function chips(id,key){document.querySelectorAll('#'+id+' .chip').forEach(b=>b.onclick=()=>{S[key]=b.dataset.v;document.querySelectorAll('#'+id+' .chip').forEach(x=>x.classList.toggle('on',x===b));thUI();msg();});}
@@ -77,7 +77,7 @@ A.V.radiation={
   thUI();msg();
   // dose calculator
   const ids=['dc_alt','dc_home','dc_fly','dc_xr','dc_ct','dc_npp','dc_coal'];
-  const PC={cos:'#818cf8',ter:'#a16207',food:'#22c55e',rn:'#a855f7',fly:'#38bdf8',med:'#ec4899',ind:'#fbbf24'};
+  const PC={cos:'#bcbcbc',ter:'#a16207',food:'#22c55e',rn:'#a6a6a6',fly:'#38bdf8',med:'#9a9a9a',ind:'#fbbf24'};
   function dcalc(){const g=id=>+document.getElementById(id).value||0;
    const P={cos:[0.30,0.38,0.55][g('dc_alt')],ter:0.48,food:0.29,rn:[0.8,1.26,2.0][g('dc_home')],fly:Math.max(0,g('dc_fly'))*0.004,med:Math.max(0,g('dc_xr'))*0.02+Math.max(0,g('dc_ct'))*7,ind:g('dc_npp')*0.0001+g('dc_coal')*0.0003};
    const tot=Object.values(P).reduce((a,b)=>a+b,0);document.getElementById('dc_tot').textContent=tot.toFixed(2)+' mSv';
@@ -115,7 +115,7 @@ A.V.radiation={
 
 /* ===== ENERGY ===== */
 function bars(rows,log,hiKey,unit){const vals=rows.map(r=>r[1]);const mx=Math.max(...vals),mn=Math.min(...vals);
- return `<div class="bars">${rows.map(r=>{const v=r[1];const w=log?((Math.log10(v)-Math.log10(mn)+0.3)/(Math.log10(mx)-Math.log10(mn)+0.3)*100):(v/mx*100);const hi=r[0].indexOf('⚛️')===0;return `<div class="br"><span class="${hi?'hl':''}">${r[0]}</span><div class="db"><i style="width:${Math.max(1.5,w).toFixed(1)}%;${hi?'background:#6D28D9':'background:rgba(185,168,217,.45)'}"></i></div><span class="dv">${A.fmt(v,2)}${unit||''}</span></div>`;}).join('')}</div>`;}
+ return `<div class="bars">${rows.map(r=>{const v=r[1];const w=log?((Math.log10(v)-Math.log10(mn)+0.3)/(Math.log10(mx)-Math.log10(mn)+0.3)*100):(v/mx*100);const hi=r[0].indexOf('⚛️')===0;return `<div class="br"><span class="${hi?'hl':''}">${r[0]}</span><div class="db"><i style="width:${Math.max(1.5,w).toFixed(1)}%;${hi?'background:#808080':'background:rgba(192,192,192,.45)'}"></i></div><span class="dv">${A.fmt(v,2)}${unit||''}</span></div>`;}).join('')}</div>`;}
 A.V.energy={
  html(C){const E=C.energy;
   return `<section><div class="wrap">${A.sh(E.tag,E.title,E.sub)}${A.simple(E.simple)}

@@ -23,7 +23,7 @@ const T={
   join:'Get involved',joinT:'If you are a student, professional or enthusiast and want to contribute content, reviews or development, you are welcome.',cT:'Contact us',cP:'For contact, feedback and suggestions:',cB:'Email us'}};
 A.V.about={html(C){const t=T[A.LANG];
  return `<section><div class="wrap">${A.sh(t.tag,t.title,t.sub)}
- <div class="panel about-hero about-noav"><div><h3 style="font-size:1.45rem">${t.me}</h3><p style="color:#f0abfc;font-weight:700;margin-bottom:10px">${t.role}</p>${t.bio.map(p=>`<p style="color:var(--mut);margin-bottom:8px">${p}</p>`).join('')}</div></div>
+ <div class="panel about-hero about-noav"><div><h3 style="font-size:1.45rem">${t.me}</h3><p style="color:#d3d3d3;font-weight:700;margin-bottom:10px">${t.role}</p>${t.bio.map(p=>`<p style="color:var(--mut);margin-bottom:8px">${p}</p>`).join('')}</div></div>
  <div class="card" style="margin-top:18px"><h3>${t.mTitle}</h3><p>${t.mission}</p></div>
  <p class="about-rev">✓ ${t.rev}</p>
  ${A.sh('',t.offTitle,'','margin-top:46px')}<div class="grid">${t.offer.map(v=>A.card(v[0],v[1],'',v[2])).join('')}</div>

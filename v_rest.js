@@ -78,7 +78,7 @@ A.V.tools={
    const X=k=>pad+(k/maxH)*(w-pad*1.5),Yp=v=>10+(1-v)*(h-pad-10);
    for(let i=0;i<=maxH;i++){ctx.beginPath();ctx.moveTo(X(i),10);ctx.lineTo(X(i),h-pad);ctx.stroke();ctx.fillText(i+'T½',X(i),h-10);}
    ctx.textAlign='left';[1,.5,.25].forEach(v=>{ctx.beginPath();ctx.moveTo(pad,Yp(v));ctx.lineTo(w,Yp(v));ctx.stroke();ctx.fillText(Math.round(v*100)+'%',2,Yp(v)+3);});
-   const lg=ctx.createLinearGradient(pad,0,w,0);lg.addColorStop(0,'#22d3ee');lg.addColorStop(.5,'#a855f7');lg.addColorStop(1,'#ec4899');ctx.strokeStyle=lg;ctx.lineWidth=3;ctx.beginPath();for(let i=0;i<=200;i++){const k=i/200*maxH;i?ctx.lineTo(X(k),Yp(Math.pow(.5,k))):ctx.moveTo(X(k),Yp(1));}ctx.stroke();
+   const lg=ctx.createLinearGradient(pad,0,w,0);lg.addColorStop(0,'#22d3ee');lg.addColorStop(.5,'#a6a6a6');lg.addColorStop(1,'#9a9a9a');ctx.strokeStyle=lg;ctx.lineWidth=3;ctx.beginPath();for(let i=0;i<=200;i++){const k=i/200*maxH;i?ctx.lineTo(X(k),Yp(Math.pow(.5,k))):ctx.moveTo(X(k),Yp(1));}ctx.stroke();
    if(isFinite(curve.m)){ctx.fillStyle='#fbbf24';ctx.shadowColor='#fbbf24';ctx.shadowBlur=12;ctx.beginPath();ctx.arc(X(curve.m),Yp(Math.pow(.5,curve.m)),6,0,7);ctx.fill();ctx.shadowBlur=0;}}
   pickIso();
   // protection

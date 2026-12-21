@@ -4,7 +4,7 @@ A.plant3d=function(sim,container){
  const T=THREE,id=sim.id,L=A.C.reactors.lbl;
  const st=A.stage3d(container,{target:new T.Vector3(24,7,-2),az:-0.55,el:0.32,dist:96,minD:30,maxD:190,exposure:1.05});
  const S=st.scene;
- S.background=A.tex.sky(A.isDark&&!A.isDark()?['#5b8fd0','#86b3e3','#b6d3ef','#dbe9f6','#eef3f7']:['#141a35','#2c2a55','#5b3c6e','#b0627a','#e79a7a']);
+ S.background=A.tex.sky(A.isDark&&!A.isDark()?['#5b8fd0','#86b3e3','#b6d3ef','#dbe9f6','#eef3f7']:['#141a35','#404040','#555555','#898989','#e79a7a']);
  S.fog=new T.Fog(A.isDark&&!A.isDark()?0xcfdcec:0x6a4a6e,140,460);
  S.add(new T.HemisphereLight(0xbfc8ff,0x3a2a3a,0.65));
  const sun=new T.DirectionalLight(0xffc9a0,1.5);sun.position.set(-60,45,55);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);

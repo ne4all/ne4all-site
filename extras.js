@@ -126,7 +126,7 @@ A.V.glossary.html=function(C){const G=C.glossary,r=RF[A.LANG];
  const p3=A.table(r.un);
  const p4=`<h4 class="xs-h4">${r.hlT}</h4>${A.table(r.hl)}<h4 class="xs-h4">${r.xsT}</h4>${A.table(r.xs)}<div class="grid" style="margin-top:12px"><div><h4 class="xs-h4">${r.wrT}</h4>${A.table(r.wr)}</div><div><h4 class="xs-h4">${r.lmT}</h4>${A.table(r.lm)}</div></div>`;
  const RE=A.REF||{books:[],defs:[]},ix=A.LANG==='ar'?0:1;
- const p5=`<div class="grid">${RE.books.map(b=>`<div class="card"><div class="ic">📘</div><h3 style="direction:ltr;text-align:start">${b[0]}</h3><p style="direction:ltr;text-align:start;color:#7C3AED">${b[1]}</p><p>${b[2][ix]}</p></div>`).join('')}</div>`;
+ const p5=`<div class="grid">${RE.books.map(b=>`<div class="card"><div class="ic">📘</div><h3 style="direction:ltr;text-align:start">${b[0]}</h3><p style="direction:ltr;text-align:start;color:#949494">${b[1]}</p><p>${b[2][ix]}</p></div>`).join('')}</div>`;
  const p6=`<div class="grid">${RE.defs.map(d=>`<div class="card"><h3>${d.t[ix]}</h3><p>${d.d[ix]}</p><ul class="rl">${d.links.map(l=>`<li><a href="${l[1]}" target="_blank" rel="noopener">${l[0]} ↗</a></li>`).join('')}</ul></div>`).join('')}</div>`;
  return `<section><div class="wrap">${A.sh(G.tag,G.title,G.sub)}<div style="text-align:center;margin:-14px 0 6px"><button type="button" class="btn" id="rfPrint">${r.print}</button></div>
   ${A.tabs('rfT',[[r.tabs[0],p0],[r.tabs[1],p1],[r.tabs[2],p2],[r.tabs[3],p3],[r.tabs[4],p4],[r.tabs[5],p5],[r.tabs[6],p6]])}<p class="note">${r.src}</p></div></section>`;};
