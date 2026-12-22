@@ -9,7 +9,7 @@ const L=()=>T[A.LANG],ar=()=>A.LANG==='ar';
 const esc=s=>String(s||'').replace(/[<>&"]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[c]));
 const norm=s=>String(s||'').toLowerCase().replace(/[ً-ْـ]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي');
 // ---------- next steps ----------
-function nextBlock(v){const n=NEXT[v];if(!n)return '';const d=D[A.LANG];
+function nextBlock(v){const n=NEXT[v];if(!n||v==='home')return '';const d=D[A.LANG];
  return `<section class="nx"><div class="wrap"><h3>${L().next}</h3><div class="nx-g">${n.filter(k=>k!=='quiz').map(k=>`<a class="nx-c" href="#${k}"><b>${esc(A.C.nav[k])}</b><span>${esc(d[k])}</span><i>${ar()?'←':'→'}</i></a>`).join('')}${v!=='quiz'?`<a class="nx-c nx-cert" href="#quiz"><b>${ar()?'الاختبار والشهادة':'Quiz and certificate'}</b><span>${ar()?'اختبر نفسك واحصل على شهادة إتمام':'Test yourself and earn a completion certificate'}</span><i>${ar()?'←':'→'}</i></a>`:''}</div></div></section>`;}
 
 // ---------- featured simulators (home) ----------

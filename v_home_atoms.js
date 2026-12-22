@@ -24,8 +24,8 @@ A.V.home={
   <section style="padding-top:10px"><div class="wrap">${A.sh(H.jTag,H.jTitle,H.jSub)}
    ${H.stations.map((s,i)=>`<div class="story"><div><div class="num">${H.st} ${i+1}</div><h3>${s.t}</h3>${s.p.map(p=>`<p>${p}</p>`).join('')}${s.eq?`<div class="eq">${s.eq}</div>`:''}<div class="tip">${s.tip}</div></div><div class="vis">${visHTML(s.vis,V)}</div></div>`).join('')}
   </div></section>
-  <section><div class="wrap">${A.sh(H.exTag,H.exTitle)}<div class="cta-grid">${H.explore.map(e=>`<a href="#${e[0]}" class="cta"><div class="ic">${e[1]}</div><h4>${e[2]}</h4><p>${e[3]}</p></a>`).join('')}</div></div></section>
-  <section><div class="wrap">${A.sh(H.myTag,H.myTitle)}<div class="myths">${H.myths.map(m=>`<div class="flip"><div class="in"><div class="fc"><b>"${m[0]}"</b><small>${H.myHint}</small></div><div class="bc"><div class="v ${m[1]?'t':'f'}">${m[1]?H.T:H.F}</div>${m[2]}</div></div></div>`).join('')}</div><div class="myth-cta"><a class="btn pri" href="#quiz">${A.LANG==='ar'?'اختبر نفسك على هذه الأسئلة واحصل على شهادة':'Take the quiz on these questions and earn a certificate'}</a></div></div></section>`;},
+  <section><div class="wrap">${A.sh(H.myTag,H.myTitle)}<div class="myths">${H.myths.map(m=>`<div class="flip"><div class="in"><div class="fc"><b>"${m[0]}"</b><small>${H.myHint}</small></div><div class="bc"><div class="v ${m[1]?'t':'f'}">${m[1]?H.T:H.F}</div>${m[2]}</div></div></div>`).join('')}</div><div class="myth-cta"><a class="btn pri" href="#quiz">${A.LANG==='ar'?'اختبر نفسك على هذه الأسئلة واحصل على شهادة':'Take the quiz on these questions and earn a certificate'}</a></div></div></section>
+  <section><div class="wrap">${A.sh(H.exTag,H.exTitle)}<div class="cta-grid">${H.explore.map(e=>`<a href="#${e[0]}" class="cta"><div class="ic">${e[1]}</div><h4>${e[2]}</h4><p>${e[3]}</p></a>`).join('')}</div></div></section>`;},
  init(C){
   document.querySelectorAll('.flip').forEach(f=>f.onclick=()=>f.classList.toggle('on'));
   const V=C.home.vis,c=document.getElementById('chainCanvas');

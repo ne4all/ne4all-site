@@ -1213,3 +1213,15 @@ nav .mtop .ai-top span{display:none}
 .langbtn:hover,.ai-top:hover{background:transparent!important}
 /* selected stays: edge only, black in light mode, white in dark mode */
 #navlinks a.on{text-decoration:none}
+/* search overlay: readable in both themes and on mobile */
+.sr-box{background:var(--surf,#fff)!important;color:var(--txt)!important;border:1px solid var(--line,rgba(127,127,127,.3))!important}
+.sr-it b{display:block;color:var(--txt)!important;font-weight:700;font-size:1rem;line-height:1.5;filter:none!important;text-shadow:none!important;opacity:1!important}
+.sr-it span{color:var(--mut)!important}
+.sr-it em{background:transparent!important;border:1px solid var(--line,rgba(127,127,127,.35));color:var(--mut)!important}
+.sr-top button{color:var(--txt)!important}
+@media (max-width:640px){
+ #srch{padding:10px 8px}
+ .sr-box{max-height:88vh}
+ .sr-it{padding-inline-end:12px}
+ .sr-it em{position:static;align-self:flex-start;margin-bottom:2px;order:-1}
+}
