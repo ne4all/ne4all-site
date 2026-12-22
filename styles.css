@@ -1196,8 +1196,7 @@ nav .mtop .ai-top span{display:none}
 /* ===== Dec 2026 (v3): no purple anywhere except the NE mark; selected/clicked edges black (white in dark mode) ===== */
 :root,[data-theme=light]{--sel:#111111}
 [data-theme=dark]{--sel:#F2F2F2}
-.logo b,#side .logo b{color:#7C3AED!important;-webkit-text-fill-color:#7C3AED!important}
-[data-theme=dark] .logo b,[data-theme=dark] #side .logo b{color:#8B5CF6!important;-webkit-text-fill-color:#8B5CF6!important}
+.logo b,#side .logo b{color:var(--txt)!important;-webkit-text-fill-color:currentColor!important}
 .btn.pri,.ft-go,#aiSend{background:#111111!important;color:#FFFFFF!important;border:1.5px solid #111111!important;-webkit-text-fill-color:#FFFFFF!important}
 .btn.pri:hover,.ft-go:hover,#aiSend:hover{background:#000000!important}
 [data-theme=dark] .btn.pri,.hero .btn.pri,.home-hero .btn.pri,section[class*=hero] .btn.pri{border-color:rgba(255,255,255,.55)!important}
