@@ -1,7 +1,13 @@
 /* ===== NEWS ===== */
 (function(A){
-// r: me = Saudi / Arab region, w = world. Updated: 21 Dec 2026
+// r: me = Saudi / Arab region, w = world. Updated: 22 Dec 2026
 const N=[
+ {img:'https://gate.ahram.org.eg/Media/News/2026/12/21/19_2026-639334674283385811-338.jpeg',d:'2026-12-21',r:'me',c:'reactors',u:'https://gate.ahram.org.eg/News/6037266.aspx',
+  ar:['مصر تراجع استعدادات تشغيل محطة الضبعة النووية','بحث وزير الكهرباء المصري مع رئيس هيئة المحطات النووية وممثلي المقاول الرئيسي تقدم بناء الوحدات الأربع وإجراءات الحماية المادية قبل استلام الوقود النووي وتدريب الكوادر، ويُتوقع ربط إنتاج المحطة بالشبكة القومية مطلع 2029.'],
+  en:['Egypt reviews readiness to operate El Dabaa plant','Egypt\'s electricity minister met the Nuclear Power Plants Authority and the main contractor to review construction of the four units, physical protection ahead of fuel delivery and staff training, with grid supply from the plant expected in early 2029.'],s:'Al-Ahram'},
+ {img:'https://www.ans.org/file/1084/l/highlight-plant-branch-beaver-1920x1080.jpg',d:'2026-12-21',r:'w',c:'reactors',u:'https://www.ans.org/news/2026-12-21/article-8690/xenergy-to-explore-siting-xe100-plants-in-pennsylvania-western-us/',
+  ar:['دراسة لبناء 12 مفاعلًا صغيرًا في موقع بيفر فالي الأمريكي','وقّعت X-energy وأمازون وفيسترا اتفاق تطوير مشترك لدراسة محطة من 12 مفاعل Xe-100 بقدرة تصل إلى 960 ميغاواط في ولاية بنسلفانيا، تشارك أمازون في تمويلها وقد توقّع عقد شراء كهرباء طويل الأجل إذا ثبتت جدواها.'],
+  en:['12 small reactors studied for Beaver Valley site','X-energy, Amazon and Vistra signed a joint development agreement to study a 12-unit Xe-100 plant of up to 960 MW at Beaver Valley, Pennsylvania, co-funded by Amazon, which may sign a long-term power deal if the project proves feasible.'],s:'ANS Nuclear Newswire'},
  {img:'https://photo-cdn.urdupoint.com/media/2026/12/_1/1200x630/pic_1797786912_9587b.jpg',d:'2026-12-20',r:'me',c:'energy',u:'https://www.urdupoint.com/arabic/story/2316436.html',
   ar:['مدينة الملك عبدالله للطاقة الذرية والمتجددة تعرض دراسة لتحلية المياه بالطاقة النووية','شاركت المدينة في مؤتمر الابتكار في استدامة المياه برابغ بجلسة حوارية عن استخدام الطاقة النووية في التحلية، وعرضت نتائج تقرير فني مشترك مع الهيئة السعودية للمياه يقيّم خيارات التحلية النووية تقنيًا واقتصاديًا وفق الظروف المحلية.'],
   en:['K.A.CARE presents study on nuclear-powered desalination','At the water sustainability innovation conference in Rabigh, K.A.CARE took part in a panel on using nuclear energy for desalination and shared findings of a joint preliminary technical and economic report with the Saudi Water Authority on nuclear desalination options suited to local conditions.'],s:'SPA'},
@@ -98,11 +104,11 @@ const T={
  ar:{tag:'📰 الأخبار',title:['آخر ','الأخبار النووية'],sub:'أبرز الأخبار النووية: مفاعلات جديدة، سياسات، أبحاث، وأخبار السعودية والمنطقة، مع رابط المصدر لكل خبر.',
   all:'الكل',me:'🇸🇦 السعودية والمنطقة',w:'🌍 العالم',src:'المصدر',read:'اقرأ الخبر ←',
   cat:{reactors:'مفاعلات',energy:'طاقة',policy:'سياسات',safe:'ضمانات',waste:'نفايات',industry:'صناعة'},
-  note:'📌 نُحدِّث هذه الصفحة دوريًا. آخر تحديث: 21 ديسمبر 2026. الملخصات مكتوبة بأسلوبنا، والتفاصيل الكاملة في المصدر الأصلي.'},
+  note:'📌 نُحدِّث هذه الصفحة دوريًا. آخر تحديث: 22 ديسمبر 2026. الملخصات مكتوبة بأسلوبنا، والتفاصيل الكاملة في المصدر الأصلي.'},
  en:{tag:'📰 News',title:['Latest ','Nuclear News'],sub:'Key nuclear developments: new reactors, policy, research, plus Saudi and regional news, each with a source link.',
   all:'All',me:'🇸🇦 Saudi & region',w:'🌍 World',src:'Source',read:'Read more →',
   cat:{reactors:'Reactors',energy:'Energy',policy:'Policy',safe:'Safeguards',waste:'Waste',industry:'Industry'},
-  note:'📌 This page is updated periodically. Last update: 21 December 2026. Summaries are our own; full details are in the original source.'}
+  note:'📌 This page is updated periodically. Last update: 22 December 2026. Summaries are our own; full details are in the original source.'}
 };
 const fd=d=>{try{return new Date(d+'T12:00:00').toLocaleDateString(A.LANG==='ar'?'ar-SA-u-ca-gregory-nu-latn':'en-GB',{day:'numeric',month:'long',year:'numeric'});}catch(e){return d;}};
 const card=(n,t)=>{const x=n[A.LANG];return `<article class="ncard${n.img?' has-img':''}" data-r="${n.r}">${n.img?`<a class="n-img" href="${n.u}" target="_blank" rel="noopener"><img src="${n.img}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"></a>`:''}<div class="nm"><span class="tag${n.r==='me'?' me':''}">${t.cat[n.c]}</span><span>${fd(n.d)}</span></div><h3>${x[0]}</h3><p>${x[1]}</p><div class="nm"><span>${t.src}: ${n.s}</span><a href="${n.u}" target="_blank" rel="noopener">${t.read}</a></div></article>`;};
