@@ -43,6 +43,12 @@ const cred=k=>'';
 const FIG=(k,cls)=>`<figure class="${cls||'cph'}">${IMG(k,960,'',false)}<figcaption><span>${cap(k)}</span></figcaption></figure>`;
 // page banners: only where a photo truly matches the page topic
 const PAGE_PH={atoms:'atoms_pg',radar:'radar_pg',scan:'scan_pg',design:'design_pg',tools:'tools_pg',glossary:'glossary_pg',quiz:'quiz_pg',refs:'refs_pg',reactors:'atr',radiation:'warn',energy:'neckar',safety:'contain',life:'spect',careers:'chem',news:'rooppur',emergency:'fkzone',stories:'pripyat',saudi:'kafd'};
+// preload page banners so switching pages shows the photo at once
+(function(){const done={};function pre(k){if(!k||!PH[k]||done[k])return;done[k]=1;const i=new Image();i.decoding='async';i.src=TW(k,1280);}
+const idle=window.requestIdleCallback||(f=>setTimeout(f,1200));
+window.addEventListener('load',()=>idle(()=>{const c=navigator.connection;if(c&&(c.saveData||/(^|-)2g/.test(c.effectiveType||'')))return;Object.values(PAGE_PH).forEach((k,n)=>setTimeout(()=>pre(k),n*120));}));
+const hov=e=>{const a=e.target&&e.target.closest&&e.target.closest('a[href^="#"]');if(a)pre(PAGE_PH[a.getAttribute('href').slice(1).split('?')[0]]);};
+document.addEventListener('pointerover',hov,{passive:true});document.addEventListener('touchstart',hov,{passive:true});})();
 // photos attached to the exact card/section they illustrate: [view, heading regex, photo]
 const RULES=[
  ['careers',/مدينة الملك عبدالله للطاقة الذرية|King Abdullah City for Atomic/,'kacare_ph'],['careers',/هيئة الرقابة النووية والإشعاعية|Nuclear and Radiological Regulatory/,'nrrc_ph'],['careers',/القابضة للطاقة النووية|Nuclear Energy Holding/,'snhc_ph'],['careers',/مدينة الملك عبدالعزيز للعلوم|King Abdulaziz City for Science/,'kacst_ph'],['careers',/العسكرية والحرس|Military|National Guard/,'milmed_ph'],
