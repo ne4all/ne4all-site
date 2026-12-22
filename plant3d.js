@@ -169,7 +169,7 @@ A.plant3d=function(sim,container){
   lab.lake=st.label(L.lake,[72,3,-20]);
  }
  const CK={cont:'cont',reactor:id==='candu'?'cal':'reactor',sg:'sg',pzr:'pzr',pump:'pump',rpump:'rpump',turb:'turb',gen:'gen',cond:'cond',tower:'tower'};
- Object.keys(CK).forEach(k=>{const l=lab[k];if(!l)return;l.d.classList.add('click');l.d.textContent='🔍 '+l.d.textContent;l.d.addEventListener('click',e=>{e.stopPropagation();if(sim.det)sim.det.close();sim.det=A.openDetail(sim,CK[k],container);});});
+ Object.keys(CK).forEach(k=>{const l=lab[k];if(!l)return;l.d.classList.add('click');l.d.textContent=l.d.textContent;l.d.addEventListener('click',e=>{e.stopPropagation();if(sim.det)sim.det.close();sim.det=A.openDetail(sim,CK[k],container);});});
  const puffMat=new T.SpriteMaterial({map:A.tex.puff(),color:0xf6eef4,transparent:true,depthWrite:false,opacity:0.8});
  // flows
  const flows=[];

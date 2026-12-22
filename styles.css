@@ -802,7 +802,7 @@ h1,h2,h3,h4{color:var(--ink);font-weight:700;letter-spacing:-.2px}
 .btn{background:var(--surf)!important;border:1px solid var(--line2)!important;color:var(--ink)!important;border-radius:12px!important;font-weight:700;box-shadow:var(--sh1)!important;transition:all .2s}
 .btn:hover{border-color:var(--pri)!important;color:var(--pri)!important;transform:translateY(-1px)}
 .btn.pri,button.pri{background:var(--gbtn)!important;border:0!important;color:#fff!important;box-shadow:0 8px 20px -8px rgba(148,148,148,.6)!important}
-.btn.pri:hover{filter:brightness(1.08);color:#fff!important}
+.btn.pri:hover{filter:brightness(1.08);}
 .btn:disabled{opacity:.55}
 /* tabs */
 .tab-bar button{border-radius:999px!important;background:var(--surf)!important;color:var(--txt2)!important;border:1px solid var(--line2)!important;font-weight:700}
@@ -914,7 +914,7 @@ header.hero:has(.hero-photo) .hero-sky{display:none}
 #footer{background:var(--surf)!important;border-top:1px solid var(--line);color:var(--mut)}
 #footer a{color:var(--pri)!important}
 .sc-wrap button,.sc-btns button,.sc-wrap .btn{color:var(--ink)!important}
-.sc-wrap .btn.pri,.sc-wrap button.pri{color:#fff!important}
+.sc-wrap .btn.pri,.sc-wrap button.pri{color:var(--txt)!important;-webkit-text-fill-color:currentColor!important}
 .ines button,.ines-ch button{color:#111!important}
 .em-disc{color:var(--warnT)!important;background:color-mix(in srgb,#F59E0B 10%,transparent)!important;border-color:color-mix(in srgb,#F59E0B 40%,transparent)!important}
 .em-sv b{color:var(--ink)}.em-sv span{color:var(--mut)}
@@ -1240,3 +1240,12 @@ button.on,a.on,[aria-selected=true],[aria-pressed=true],[aria-current=page]{
 /* INES scale keeps its level colour; only the edge marks the pick */
 .ines button.on{background:var(--c)!important;color:#111!important;-webkit-text-fill-color:#111!important;outline:none!important;border:2px solid var(--sel)!important}
 .ines button.on b,.ines button.on span{color:#111!important}
+/* 3D labels: small and light so the parts stay visible */
+.lab{font-size:10px!important;padding:1px 6px!important;line-height:1.35!important;border-radius:5px!important}
+[data-theme=light] .lab{background:rgba(255,255,255,.82)!important;box-shadow:none!important}
+[data-theme=dark] .lab{background:rgba(12,18,30,.72)!important}
+.lab.click:hover{transform:translate(-50%,-50%) scale(1.04)}
+@media (max-width:700px){
+ .lab{font-size:8px!important;padding:0 4px!important;line-height:1.4!important;border-radius:4px!important;font-weight:600!important}
+ .lab.pole{font-size:14px!important}
+}
