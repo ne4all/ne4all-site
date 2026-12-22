@@ -1224,3 +1224,19 @@ nav .mtop .ai-top span{display:none}
  .sr-it{padding-inline-end:12px}
  .sr-it em{position:static;align-self:flex-start;margin-bottom:2px;order:-1}
 }
+/* ===== Dec 2026 (v5): selected = edge only, everywhere ===== */
+/* any picked option keeps its normal look; only its edge turns black (light) or white (dark) */
+#side a.on,#navlinks a.on,.links a.on,.rtab.on,.chip.on,.tab.on,.el.on,.chain .nd.on,.rd-ch.on,.rd-cl button.on,
+.news-f button.on,.rd-modes button.on,.em-lyr button.on,.em-btns button.on,.tab-bar button.on,.ksa-tg button.on,.em-sv.on,
+button.on,a.on,[aria-selected=true],[aria-pressed=true],[aria-current=page]{
+ background:transparent!important;color:var(--txt)!important;-webkit-text-fill-color:currentColor!important;
+ border:1.5px solid var(--sel)!important;box-shadow:none!important;opacity:1!important;transform:none!important}
+/* text and icons inside a picked option stay fully visible */
+#side a.on svg,#navlinks a.on svg,button.on svg,a.on svg{stroke:currentColor!important;color:var(--txt)!important;opacity:1!important}
+#side a.on .si,#navlinks a.on .si,.on .si{color:var(--txt)!important;opacity:1!important}
+.rtab.on b,.rtab.on strong,.chip.on b,.tab.on b,.el.on b,button.on b,button.on span{color:var(--txt)!important;opacity:1!important}
+.rtab.on small,.el.on small,.chip.on small,.tab.on small,button.on small,a.on small{color:var(--mut)!important;opacity:1!important}
+#side a.on:before,#navlinks a.on:before{display:none!important}
+/* INES scale keeps its level colour; only the edge marks the pick */
+.ines button.on{background:var(--c)!important;color:#111!important;-webkit-text-fill-color:#111!important;outline:none!important;border:2px solid var(--sel)!important}
+.ines button.on b,.ines button.on span{color:#111!important}
