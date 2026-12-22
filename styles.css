@@ -1143,7 +1143,7 @@ header.hero:has(.hero-photo):before{content:'';position:absolute;inset:0;z-index
 .sh.pg-hero.pg-about{background:#fff!important;background-image:none!important;border:2px solid #CBD5E1!important;box-shadow:0 2px 10px rgba(15,23,42,.08)!important;padding-inline-end:250px}
 .sh.pg-about .pg-art{display:none}
 .sh.pg-about h2{color:#333333!important}
-.sh.pg-about .gt{color:var(--txt)!important;-webkit-text-fill-color:currentColor!important}
+.sh.pg-about h2,.sh.pg-about .gt,[data-theme=dark] .sh.pg-about h2,[data-theme=dark] .sh.pg-about .gt{color:#111111!important;-webkit-text-fill-color:#111111!important}
 .sh.pg-about p{color:#475569!important}
 .sh.pg-about .tag{background:#F8F8F8!important;border-color:#EAEAEA!important;color:#6C6C6C!important}
 .sh.pg-about .crumb,.sh.pg-about .crumb b{color:#64748B}
