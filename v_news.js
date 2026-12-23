@@ -1,7 +1,13 @@
 /* ===== NEWS ===== */
 (function(A){
-// r: me = Saudi / Arab region, w = world. Updated: 22 Dec 2026
+// r: me = Saudi / Arab region, w = world. Updated: 23 Dec 2026
 const N=[
+ {img:'https://img.youm7.com/xlarge/202612221134553455_159.jpg',d:'2026-12-22',r:'me',c:'industry',u:'https://youm7.com/story/2026/12/22/%D8%A7%D9%84%D9%85%D8%AD%D8%B7%D8%A7%D8%AA-%D8%A7%D9%84%D9%86%D9%88%D9%88%D9%8A%D8%A9-%D8%AA%D8%AD%D8%AA%D9%81%D9%84-%D8%A8%D8%AA%D8%AE%D8%B1%D8%AC-%D8%A7%D9%84%D8%AF%D9%81%D8%B9%D8%A9-%D8%A7%D9%84%D8%AE%D8%A7%D9%85%D8%B3%D8%A9-%D9%85%D9%86-%D8%A7%D9%84%D8%AA%D9%82%D9%86%D9%8A%D9%8A%D9%86-%D9%88%D8%A3%D8%AF%D8%A7%D8%A6%D9%87%D9%85-%D9%8A%D9%85%D9%8A%D9%86/7664449',
+  ar:['تخريج الدفعة الخامسة من فنيي محطة الضبعة','احتفلت هيئة المحطات النووية المصرية بتخريج الدفعة الخامسة من خريجي المدرسة الفنية المتقدمة لتكنولوجيا الطاقة النووية في مدينة الضبعة، ضمن إعداد الكوادر اللازمة لتشغيل المحطة.'],
+  en:['Fifth cohort of El Dabaa technicians graduates','Egypt\'s Nuclear Power Plants Authority held a graduation ceremony for the fifth class of the advanced technical school for nuclear energy technology in El Dabaa, part of preparing staff to operate the plant.'],s:'Youm7'},
+ {img:'https://www.ans.org/file/26432/l/Atucha%20Nuclear%20Site%202.jpeg',d:'2026-12-22',r:'w',c:'reactors',u:'https://www.ans.org/news/2026-12-22/article-8692/argentina-seeks-developers-interested-in-smr-deployment/',
+  ar:['الأرجنتين تطرح مناقصة لمفاعل صغير بجوار محطة أتوتشا','طلبت شركة نوكليوإلكتريكا الحكومية عروضًا من مطورين من القطاع الخاص لبناء وتشغيل مفاعل معياري صغير بقدرة 200 إلى 400 ميغاواط على أرضها المجاورة لمحطة أتوتشا، مع تقديمها دعمًا فنيًا مدفوعًا.'],
+  en:['Argentina seeks SMR developers for Atucha site','State-owned Nucleoelectrica issued a request for proposals for private developers to build and operate a 200 to 400 MWe small modular reactor on its land next to the Atucha plant, with the company offering paid technical support.'],s:'ANS Nuclear Newswire'},
  {img:'https://gate.ahram.org.eg/Media/News/2026/12/21/19_2026-639334674283385811-338.jpeg',d:'2026-12-21',r:'me',c:'reactors',u:'https://gate.ahram.org.eg/News/6037266.aspx',
   ar:['مصر تراجع استعدادات تشغيل محطة الضبعة النووية','بحث وزير الكهرباء المصري مع رئيس هيئة المحطات النووية وممثلي المقاول الرئيسي تقدم بناء الوحدات الأربع وإجراءات الحماية المادية قبل استلام الوقود النووي وتدريب الكوادر، ويُتوقع ربط إنتاج المحطة بالشبكة القومية مطلع 2029.'],
   en:['Egypt reviews readiness to operate El Dabaa plant','Egypt\'s electricity minister met the Nuclear Power Plants Authority and the main contractor to review construction of the four units, physical protection ahead of fuel delivery and staff training, with grid supply from the plant expected in early 2029.'],s:'Al-Ahram'},
@@ -104,11 +110,11 @@ const T={
  ar:{tag:'📰 الأخبار',title:['آخر ','الأخبار النووية'],sub:'أبرز الأخبار النووية: مفاعلات جديدة، سياسات، أبحاث، وأخبار السعودية والمنطقة، مع رابط المصدر لكل خبر.',
   all:'الكل',me:'🇸🇦 السعودية والمنطقة',w:'🌍 العالم',src:'المصدر',read:'اقرأ الخبر ←',
   cat:{reactors:'مفاعلات',energy:'طاقة',policy:'سياسات',safe:'ضمانات',waste:'نفايات',industry:'صناعة'},
-  note:'📌 نُحدِّث هذه الصفحة دوريًا. آخر تحديث: 22 ديسمبر 2026. الملخصات مكتوبة بأسلوبنا، والتفاصيل الكاملة في المصدر الأصلي.'},
+  note:'📌 نُحدِّث هذه الصفحة دوريًا. آخر تحديث: 23 ديسمبر 2026. الملخصات مكتوبة بأسلوبنا، والتفاصيل الكاملة في المصدر الأصلي.'},
  en:{tag:'📰 News',title:['Latest ','Nuclear News'],sub:'Key nuclear developments: new reactors, policy, research, plus Saudi and regional news, each with a source link.',
   all:'All',me:'🇸🇦 Saudi & region',w:'🌍 World',src:'Source',read:'Read more →',
   cat:{reactors:'Reactors',energy:'Energy',policy:'Policy',safe:'Safeguards',waste:'Waste',industry:'Industry'},
-  note:'📌 This page is updated periodically. Last update: 22 December 2026. Summaries are our own; full details are in the original source.'}
+  note:'📌 This page is updated periodically. Last update: 23 December 2026. Summaries are our own; full details are in the original source.'}
 };
 const fd=d=>{try{return new Date(d+'T12:00:00').toLocaleDateString(A.LANG==='ar'?'ar-SA-u-ca-gregory-nu-latn':'en-GB',{day:'numeric',month:'long',year:'numeric'});}catch(e){return d;}};
 const card=(n,t)=>{const x=n[A.LANG];return `<article class="ncard${n.img?' has-img':''}" data-r="${n.r}">${n.img?`<a class="n-img" href="${n.u}" target="_blank" rel="noopener"><img src="${n.img}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"></a>`:''}<div class="nm"><span class="tag${n.r==='me'?' me':''}">${t.cat[n.c]}</span><span>${fd(n.d)}</span></div><h3>${x[0]}</h3><p>${x[1]}</p><div class="nm"><span>${t.src}: ${n.s}</span><a href="${n.u}" target="_blank" rel="noopener">${t.read}</a></div></article>`;};
