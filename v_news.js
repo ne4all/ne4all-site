@@ -1,7 +1,13 @@
 /* ===== NEWS ===== */
 (function(A){
-// r: me = Saudi / Arab region, w = world. Updated: 23 Dec 2026
+// r: me = Saudi / Arab region, w = world. Updated: 24 Dec 2026
 const N=[
+ {img:'https://static.srpcdigital.com/styles/1200x600/public/2026-12/1920996.jpeg.webp?VersionId=LtfW5VKfVkQvoTK7yC6Jl9lu9NnfvTPp',d:'2026-12-22',r:'me',c:'energy',u:'https://english.aawsat.com/business/5355530-egypt-start-reaping-benefits-el-dabaa-nuclear-plant-early-2029',
+  ar:['مصر تتوقع عوائد محطة الضبعة مطلع 2029','قال وزير الكهرباء المصري إن مصر تستعد لاستلام الوقود النووي من روسيا في مايو 2027، وإن المحطة بوحداتها الأربع (4800 ميغاواط) يُتوقع أن توفر نحو 7.9 مليار متر مكعب من الغاز سنويًا.'],
+  en:['Egypt expects El Dabaa benefits from early 2029','Egypt\'s electricity minister said the country is preparing to receive nuclear fuel from Russia in May 2027, and that the four-unit, 4800 MW plant is expected to save about 7.9 billion cubic metres of gas a year.'],s:'Asharq Al-Awsat'},
+ {img:'https://world-nuclear-news.org/images/articles/Jinqimen3excavation(CNNC)_42847.jpg',d:'2026-12-23',r:'w',c:'reactors',u:'https://world-nuclear-news.org/articles/work-on-first-hualong-one-20-demonstration-unit-progresses',
+  ar:['بدء حفر الوحدة الثالثة في محطة جينكيمن الصينية','بدأت أعمال الحفر للجزيرة النووية للوحدة الثالثة في محطة جينكيمن بمقاطعة تشجيانغ، وهي مشروع العرض الأول لتصميم هوالونغ ون 2.0، ضمن خطة لست وحدات بقدرة نحو 7.2 غيغاواط.'],
+  en:['Excavation starts for Jinqimen unit 3 in China','CNNC has begun excavating the nuclear island of unit 3 at Jinqimen in Zhejiang, the first Hualong One 2.0 demonstration project, part of a planned six-unit plant of about 7.2 GWe.'],s:'World Nuclear News'},
  {img:'https://img.youm7.com/xlarge/202612221134553455_159.jpg',d:'2026-12-22',r:'me',c:'industry',u:'https://youm7.com/story/2026/12/22/%D8%A7%D9%84%D9%85%D8%AD%D8%B7%D8%A7%D8%AA-%D8%A7%D9%84%D9%86%D9%88%D9%88%D9%8A%D8%A9-%D8%AA%D8%AD%D8%AA%D9%81%D9%84-%D8%A8%D8%AA%D8%AE%D8%B1%D8%AC-%D8%A7%D9%84%D8%AF%D9%81%D8%B9%D8%A9-%D8%A7%D9%84%D8%AE%D8%A7%D9%85%D8%B3%D8%A9-%D9%85%D9%86-%D8%A7%D9%84%D8%AA%D9%82%D9%86%D9%8A%D9%8A%D9%86-%D9%88%D8%A3%D8%AF%D8%A7%D8%A6%D9%87%D9%85-%D9%8A%D9%85%D9%8A%D9%86/7664449',
   ar:['تخريج الدفعة الخامسة من فنيي محطة الضبعة','احتفلت هيئة المحطات النووية المصرية بتخريج الدفعة الخامسة من خريجي المدرسة الفنية المتقدمة لتكنولوجيا الطاقة النووية في مدينة الضبعة، ضمن إعداد الكوادر اللازمة لتشغيل المحطة.'],
   en:['Fifth cohort of El Dabaa technicians graduates','Egypt\'s Nuclear Power Plants Authority held a graduation ceremony for the fifth class of the advanced technical school for nuclear energy technology in El Dabaa, part of preparing staff to operate the plant.'],s:'Youm7'},
@@ -110,11 +116,11 @@ const T={
  ar:{tag:'📰 الأخبار',title:['آخر ','الأخبار النووية'],sub:'أبرز الأخبار النووية: مفاعلات جديدة، سياسات، أبحاث، وأخبار السعودية والمنطقة، مع رابط المصدر لكل خبر.',
   all:'الكل',me:'🇸🇦 السعودية والمنطقة',w:'🌍 العالم',src:'المصدر',read:'اقرأ الخبر ←',
   cat:{reactors:'مفاعلات',energy:'طاقة',policy:'سياسات',safe:'ضمانات',waste:'نفايات',industry:'صناعة'},
-  note:'📌 نُحدِّث هذه الصفحة دوريًا. آخر تحديث: 23 ديسمبر 2026. الملخصات مكتوبة بأسلوبنا، والتفاصيل الكاملة في المصدر الأصلي.'},
+  note:'📌 نُحدِّث هذه الصفحة دوريًا. آخر تحديث: 24 ديسمبر 2026. الملخصات مكتوبة بأسلوبنا، والتفاصيل الكاملة في المصدر الأصلي.'},
  en:{tag:'📰 News',title:['Latest ','Nuclear News'],sub:'Key nuclear developments: new reactors, policy, research, plus Saudi and regional news, each with a source link.',
   all:'All',me:'🇸🇦 Saudi & region',w:'🌍 World',src:'Source',read:'Read more →',
   cat:{reactors:'Reactors',energy:'Energy',policy:'Policy',safe:'Safeguards',waste:'Waste',industry:'Industry'},
-  note:'📌 This page is updated periodically. Last update: 23 December 2026. Summaries are our own; full details are in the original source.'}
+  note:'📌 This page is updated periodically. Last update: 24 December 2026. Summaries are our own; full details are in the original source.'}
 };
 const fd=d=>{try{return new Date(d+'T12:00:00').toLocaleDateString(A.LANG==='ar'?'ar-SA-u-ca-gregory-nu-latn':'en-GB',{day:'numeric',month:'long',year:'numeric'});}catch(e){return d;}};
 const card=(n,t)=>{const x=n[A.LANG];return `<article class="ncard${n.img?' has-img':''}" data-r="${n.r}">${n.img?`<a class="n-img" href="${n.u}" target="_blank" rel="noopener"><img src="${n.img}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"></a>`:''}<div class="nm"><span class="tag${n.r==='me'?' me':''}">${t.cat[n.c]}</span><span>${fd(n.d)}</span></div><h3>${x[0]}</h3><p>${x[1]}</p><div class="nm"><span>${t.src}: ${n.s}</span><a href="${n.u}" target="_blank" rel="noopener">${t.read}</a></div></article>`;};
