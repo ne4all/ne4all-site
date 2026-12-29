@@ -1,7 +1,10 @@
 /* ===== NEWS ===== */
 (function(A){
-// r: me = Saudi / Arab region, w = world. Updated: 24 Dec 2026
+// r: me = Saudi / Arab region, w = world. Updated: 29 Dec 2026
 const N=[
+ {img:'https://cms.interestingengineering.com/wp-content/uploads/2026/12/ATM-85826-1.jpeg',d:'2026-12-28',r:'me',c:'reactors',u:'https://interestingengineering.com/energy/akkuyu-nuclear-plant-physical-start-up-fuel-handling',
+  ar:['محطة أكويو التركية تدخل مرحلة التشغيل الفيزيائي','بدأت روساتوم مناولة الوقود النووي في الوحدة الأولى من محطة أكويو، تمهيدًا لتحميله في المفاعل وبدء أول تفاعل متسلسل مُتحكَّم به، مع استهداف إنتاج أول كهرباء في 2027.'],
+  en:['Turkey\'s Akkuyu plant enters physical start-up','Rosatom has begun handling nuclear fuel at Akkuyu unit 1 ahead of loading it into the reactor and starting the first controlled chain reaction, with first electricity targeted for 2027.'],s:'Interesting Engineering'},
  {img:'https://static.srpcdigital.com/styles/1200x600/public/2026-12/1920996.jpeg.webp?VersionId=LtfW5VKfVkQvoTK7yC6Jl9lu9NnfvTPp',d:'2026-12-22',r:'me',c:'energy',u:'https://english.aawsat.com/business/5355530-egypt-start-reaping-benefits-el-dabaa-nuclear-plant-early-2029',
   ar:['مصر تتوقع عوائد محطة الضبعة مطلع 2029','قال وزير الكهرباء المصري إن مصر تستعد لاستلام الوقود النووي من روسيا في مايو 2027، وإن المحطة بوحداتها الأربع (4800 ميغاواط) يُتوقع أن توفر نحو 7.9 مليار متر مكعب من الغاز سنويًا.'],
   en:['Egypt expects El Dabaa benefits from early 2029','Egypt\'s electricity minister said the country is preparing to receive nuclear fuel from Russia in May 2027, and that the four-unit, 4800 MW plant is expected to save about 7.9 billion cubic metres of gas a year.'],s:'Asharq Al-Awsat'},
@@ -116,11 +119,11 @@ const T={
  ar:{tag:'📰 الأخبار',title:['آخر ','الأخبار النووية'],sub:'أبرز الأخبار النووية: مفاعلات جديدة، سياسات، أبحاث، وأخبار السعودية والمنطقة، مع رابط المصدر لكل خبر.',
   all:'الكل',me:'🇸🇦 السعودية والمنطقة',w:'🌍 العالم',src:'المصدر',read:'اقرأ الخبر ←',
   cat:{reactors:'مفاعلات',energy:'طاقة',policy:'سياسات',safe:'ضمانات',waste:'نفايات',industry:'صناعة'},
-  note:'📌 نُحدِّث هذه الصفحة دوريًا. آخر تحديث: 24 ديسمبر 2026. الملخصات مكتوبة بأسلوبنا، والتفاصيل الكاملة في المصدر الأصلي.'},
+  note:'📌 نُحدِّث هذه الصفحة دوريًا. آخر تحديث: 29 ديسمبر 2026. الملخصات مكتوبة بأسلوبنا، والتفاصيل الكاملة في المصدر الأصلي.'},
  en:{tag:'📰 News',title:['Latest ','Nuclear News'],sub:'Key nuclear developments: new reactors, policy, research, plus Saudi and regional news, each with a source link.',
   all:'All',me:'🇸🇦 Saudi & region',w:'🌍 World',src:'Source',read:'Read more →',
   cat:{reactors:'Reactors',energy:'Energy',policy:'Policy',safe:'Safeguards',waste:'Waste',industry:'Industry'},
-  note:'📌 This page is updated periodically. Last update: 24 December 2026. Summaries are our own; full details are in the original source.'}
+  note:'📌 This page is updated periodically. Last update: 29 December 2026. Summaries are our own; full details are in the original source.'}
 };
 const fd=d=>{try{return new Date(d+'T12:00:00').toLocaleDateString(A.LANG==='ar'?'ar-SA-u-ca-gregory-nu-latn':'en-GB',{day:'numeric',month:'long',year:'numeric'});}catch(e){return d;}};
 const card=(n,t)=>{const x=n[A.LANG];return `<article class="ncard${n.img?' has-img':''}" data-r="${n.r}">${n.img?`<a class="n-img" href="${n.u}" target="_blank" rel="noopener"><img src="${n.img}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"></a>`:''}<div class="nm"><span class="tag${n.r==='me'?' me':''}">${t.cat[n.c]}</span><span>${fd(n.d)}</span></div><h3>${x[0]}</h3><p>${x[1]}</p><div class="nm"><span>${t.src}: ${n.s}</span><a href="${n.u}" target="_blank" rel="noopener">${t.read}</a></div></article>`;};
