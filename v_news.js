@@ -1,7 +1,13 @@
 /* ===== NEWS ===== */
 (function(A){
-// r: me = Saudi / Arab region, w = world. Updated: 29 Dec 2026
+// r: me = Saudi / Arab region, w = world. Updated: 30 Dec 2026
 const N=[
+ {img:'https://world-nuclear-news.org/images/articles/Xuweiunit2FCD-1(CNNC)_58632.jpg',d:'2026-12-29',r:'w',c:'reactors',u:'https://www.world-nuclear-news.org/articles/construction-of-innovative-chinese-nuclear-project-fully-under-way',
+  ar:['بدء بناء المفاعلات الثلاثة في محطة شيوي الصينية','صُبّت الخرسانة الأولى لجزيرة الوحدة الثانية في محطة شيوي بمقاطعة جيانغسو، لتصبح المفاعلات الثلاثة للمرحلة الأولى قيد الإنشاء: مفاعلان من طراز هوالونغ ون ومفاعل غازي عالي الحرارة لتزويد مجمع بتروكيماويات بالبخار الصناعي والكهرباء.'],
+  en:['All three reactors at China\'s Xuwei plant now under construction','First concrete has been poured for the unit 2 nuclear island at Xuwei in Jiangsu, putting all three Phase I reactors under construction: two Hualong One units and a high-temperature gas-cooled reactor that will supply industrial steam and power to a petrochemical park.'],s:'World Nuclear News'},
+ {img:'https://www.thedailystar.net/sites/default/files/styles/social_share/public/2026-12/Rooppur11.jpg',d:'2026-12-27',r:'w',c:'safe',u:'https://www.thedailystar.net/news/power-and-energy/news/rooppur-nuclear-plant-gets-licence-trial-operation-4370836',
+  ar:['ترخيص التشغيل التجريبي للوحدة الأولى في محطة روبور ببنغلاديش','منحت هيئة الرقابة الذرية في بنغلاديش الوحدة الأولى في محطة روبور ترخيص التشغيل التجريبي، وستُرفع قدرتها تدريجيًا حتى 100% خلال اختبارات تمتد نحو عشرة أشهر قبل بدء التشغيل التجاري.'],
+  en:['Rooppur unit 1 in Bangladesh gets trial operation licence','Bangladesh\'s atomic energy regulator has granted Rooppur unit 1 a trial operation licence, with output to be raised in steps to full power during about ten months of tests before commercial operation.'],s:'The Daily Star'},
  {img:'https://cms.interestingengineering.com/wp-content/uploads/2026/12/ATM-85826-1.jpeg',d:'2026-12-28',r:'me',c:'reactors',u:'https://interestingengineering.com/energy/akkuyu-nuclear-plant-physical-start-up-fuel-handling',
   ar:['محطة أكويو التركية تدخل مرحلة التشغيل الفيزيائي','بدأت روساتوم مناولة الوقود النووي في الوحدة الأولى من محطة أكويو، تمهيدًا لتحميله في المفاعل وبدء أول تفاعل متسلسل مُتحكَّم به، مع استهداف إنتاج أول كهرباء في 2027.'],
   en:['Turkey\'s Akkuyu plant enters physical start-up','Rosatom has begun handling nuclear fuel at Akkuyu unit 1 ahead of loading it into the reactor and starting the first controlled chain reaction, with first electricity targeted for 2027.'],s:'Interesting Engineering'},
@@ -119,11 +125,11 @@ const T={
  ar:{tag:'📰 الأخبار',title:['آخر ','الأخبار النووية'],sub:'أبرز الأخبار النووية: مفاعلات جديدة، سياسات، أبحاث، وأخبار السعودية والمنطقة، مع رابط المصدر لكل خبر.',
   all:'الكل',me:'🇸🇦 السعودية والمنطقة',w:'🌍 العالم',src:'المصدر',read:'اقرأ الخبر ←',
   cat:{reactors:'مفاعلات',energy:'طاقة',policy:'سياسات',safe:'ضمانات',waste:'نفايات',industry:'صناعة'},
-  note:'📌 نُحدِّث هذه الصفحة دوريًا. آخر تحديث: 29 ديسمبر 2026. الملخصات مكتوبة بأسلوبنا، والتفاصيل الكاملة في المصدر الأصلي.'},
+  note:'📌 نُحدِّث هذه الصفحة دوريًا. آخر تحديث: 30 ديسمبر 2026. الملخصات مكتوبة بأسلوبنا، والتفاصيل الكاملة في المصدر الأصلي.'},
  en:{tag:'📰 News',title:['Latest ','Nuclear News'],sub:'Key nuclear developments: new reactors, policy, research, plus Saudi and regional news, each with a source link.',
   all:'All',me:'🇸🇦 Saudi & region',w:'🌍 World',src:'Source',read:'Read more →',
   cat:{reactors:'Reactors',energy:'Energy',policy:'Policy',safe:'Safeguards',waste:'Waste',industry:'Industry'},
-  note:'📌 This page is updated periodically. Last update: 29 December 2026. Summaries are our own; full details are in the original source.'}
+  note:'📌 This page is updated periodically. Last update: 30 December 2026. Summaries are our own; full details are in the original source.'}
 };
 const fd=d=>{try{return new Date(d+'T12:00:00').toLocaleDateString(A.LANG==='ar'?'ar-SA-u-ca-gregory-nu-latn':'en-GB',{day:'numeric',month:'long',year:'numeric'});}catch(e){return d;}};
 const card=(n,t)=>{const x=n[A.LANG];return `<article class="ncard${n.img?' has-img':''}" data-r="${n.r}">${n.img?`<a class="n-img" href="${n.u}" target="_blank" rel="noopener"><img src="${n.img}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"></a>`:''}<div class="nm"><span class="tag${n.r==='me'?' me':''}">${t.cat[n.c]}</span><span>${fd(n.d)}</span></div><h3>${x[0]}</h3><p>${x[1]}</p><div class="nm"><span>${t.src}: ${n.s}</span><a href="${n.u}" target="_blank" rel="noopener">${t.read}</a></div></article>`;};
