@@ -1,7 +1,13 @@
 /* ===== NEWS ===== */
 (function(A){
-// r: me = Saudi / Arab region, w = world. Updated: 30 Dec 2026
+// r: me = Saudi / Arab region, w = world. Updated: 31 Dec 2026
 const N=[
+ {img:'https://media.almalnews.com/2026/12/large/29721759457430202612290351145114.jpg',d:'2026-12-29',r:'me',c:'energy',u:'https://almalnews.com/2157221/%D9%85%D8%B5%D8%B1-%D8%AA%D9%88%D9%82%D8%B9-%D9%84%D8%A3%D9%88%D9%84-%D9%85%D8%B1%D8%A9-%D9%85%D8%B0%D9%83%D8%B1%D8%A9-%D8%AA%D9%81%D8%A7%D9%87%D9%85-%D9%84%D8%A5%D9%86%D8%B4%D8%A7%D8%A1/',
+  ar:['مصر وروساتوم تدرسان مجمعًا لتحلية مياه البحر قرب محطة الضبعة','وقّعت هيئة المحطات النووية المصرية وذراع البنية التحتية في روساتوم مذكرة تفاهم لدراسة مجمع لتحلية مياه البحر مرتبط ببنية محطة الضبعة النووية، يشمل دراسات فنية واقتصادية وبيئية وتوطين تصنيع المعدات وتدريب الكوادر.'],
+  en:['Egypt and Rosatom to study desalination complex near El Dabaa','Egypt\'s Nuclear Power Plants Authority and Rosatom\'s infrastructure arm signed a memorandum to study a seawater desalination complex linked to the El Dabaa nuclear plant, covering feasibility studies, local manufacturing of equipment and staff training.'],s:'Al Mal News'},
+ {img:'https://world-nuclear-news.org/images/articles/fnpp_rosatom_730_26634.jpg',d:'2026-12-30',r:'w',c:'safe',u:'https://www.world-nuclear-news.org/articles/indonesia-positive-preliminary-assessment-of-floating-power-plant-design',
+  ar:['تقييم أولي إيجابي في إندونيسيا لتصميم محطة نووية عائمة','أجرت هيئة الرقابة النووية الإندونيسية مراجعة أمان أولية لوحدة الطاقة العائمة الروسية FPU-100 بمفاعلين صغيرين من طراز RITM-200M، ولم تجد عوائق جوهرية في هذه المرحلة، علمًا بأن المراجعة ليست ترخيصًا. ويُخطط لوحدتين بقدرة 200 ميغاواط قرب جزيرة هالماهيرا.'],
+  en:['Indonesia gives positive preliminary view of floating plant design','Indonesia\'s regulator BAPETEN completed a preliminary safety review of Rosatom\'s FPU-100 floating unit with two RITM-200M small reactors and found no fundamental obstacles at this stage, though the review is not a licence. Two units totalling 200 MWe are planned off Halmahera Island.'],s:'World Nuclear News'},
  {img:'https://world-nuclear-news.org/images/articles/Xuweiunit2FCD-1(CNNC)_58632.jpg',d:'2026-12-29',r:'w',c:'reactors',u:'https://www.world-nuclear-news.org/articles/construction-of-innovative-chinese-nuclear-project-fully-under-way',
   ar:['بدء بناء المفاعلات الثلاثة في محطة شيوي الصينية','صُبّت الخرسانة الأولى لجزيرة الوحدة الثانية في محطة شيوي بمقاطعة جيانغسو، لتصبح المفاعلات الثلاثة للمرحلة الأولى قيد الإنشاء: مفاعلان من طراز هوالونغ ون ومفاعل غازي عالي الحرارة لتزويد مجمع بتروكيماويات بالبخار الصناعي والكهرباء.'],
   en:['All three reactors at China\'s Xuwei plant now under construction','First concrete has been poured for the unit 2 nuclear island at Xuwei in Jiangsu, putting all three Phase I reactors under construction: two Hualong One units and a high-temperature gas-cooled reactor that will supply industrial steam and power to a petrochemical park.'],s:'World Nuclear News'},
@@ -113,9 +119,6 @@ const N=[
  {d:'2026-09-01',r:'me',c:'energy',u:'https://guest.meed.com/gulf-nuclear-revival-takes-shape/',
   ar:['الخليج: براكة تغطي ربع كهرباء الإمارات والبحرين تدرس المفاعلات الصغيرة','محطة براكة (5.6 غيغاواط) توفر نحو ربع كهرباء الإمارات، والسعودية تستهدف حتى 17 غيغاواط نووية بحلول 2040، والبحرين تدرس تقنيات المفاعلات الصغيرة المعيارية.'],
   en:['Gulf: Barakah supplies a quarter of UAE power, Bahrain studies SMRs','The 5.6 GW Barakah plant supplies about a quarter of UAE electricity; Saudi Arabia targets up to 17 GW by 2040, and Bahrain is evaluating SMRs.'],s:'MEED'},
- {d:'2026-07-22',r:'me',c:'policy',u:'https://www.ans.org/news/article-8238/saudi-arabia-us-sign-civil-nuclear-energy-deal/',
-  ar:['السعودية وأمريكا توقعان اتفاق تعاون نووي سلمي','وقّع البلدان اتفاقًا للتعاون في الاستخدام السلمي للطاقة النووية واتفاق ضمانات ثنائيًا، ويُعرض الاتفاق على الكونغرس للمراجعة.'],
-  en:['Saudi Arabia and the US sign civil nuclear deal','The two countries signed an agreement on peaceful nuclear cooperation and a bilateral safeguards agreement; Congress has a review period.'],s:'ANS / MEED'},
  {d:'2026-07-23',r:'me',c:'reactors',u:'https://guest.meed.com/saudi-arabia-and-us-sign-nuclear-energy-agreement/',
   ar:['أول محطة نووية سعودية: خور دويهين نحو مرحلة الطرح','الموقع المختار لمحطة بقدرة 2.8 غيغاواط (مفاعلان بنحو 1.4 غيغاواط لكل منهما) يتجه نحو مرحلة الشراء، ضمن رؤية 2030.'],
   en:['Saudi Arabia’s first plant: Khor Duwaiheen moves to procurement','The lead site for a planned 2.8 GW plant (two ~1.4 GW reactors) is moving towards procurement under Vision 2030.'],s:'MEED / IPS'}
@@ -125,11 +128,11 @@ const T={
  ar:{tag:'📰 الأخبار',title:['آخر ','الأخبار النووية'],sub:'أبرز الأخبار النووية: مفاعلات جديدة، سياسات، أبحاث، وأخبار السعودية والمنطقة، مع رابط المصدر لكل خبر.',
   all:'الكل',me:'🇸🇦 السعودية والمنطقة',w:'🌍 العالم',src:'المصدر',read:'اقرأ الخبر ←',
   cat:{reactors:'مفاعلات',energy:'طاقة',policy:'سياسات',safe:'ضمانات',waste:'نفايات',industry:'صناعة'},
-  note:'📌 نُحدِّث هذه الصفحة دوريًا. آخر تحديث: 30 ديسمبر 2026. الملخصات مكتوبة بأسلوبنا، والتفاصيل الكاملة في المصدر الأصلي.'},
+  note:'📌 نُحدِّث هذه الصفحة دوريًا. آخر تحديث: 31 ديسمبر 2026. الملخصات مكتوبة بأسلوبنا، والتفاصيل الكاملة في المصدر الأصلي.'},
  en:{tag:'📰 News',title:['Latest ','Nuclear News'],sub:'Key nuclear developments: new reactors, policy, research, plus Saudi and regional news, each with a source link.',
   all:'All',me:'🇸🇦 Saudi & region',w:'🌍 World',src:'Source',read:'Read more →',
   cat:{reactors:'Reactors',energy:'Energy',policy:'Policy',safe:'Safeguards',waste:'Waste',industry:'Industry'},
-  note:'📌 This page is updated periodically. Last update: 30 December 2026. Summaries are our own; full details are in the original source.'}
+  note:'📌 This page is updated periodically. Last update: 31 December 2026. Summaries are our own; full details are in the original source.'}
 };
 const fd=d=>{try{return new Date(d+'T12:00:00').toLocaleDateString(A.LANG==='ar'?'ar-SA-u-ca-gregory-nu-latn':'en-GB',{day:'numeric',month:'long',year:'numeric'});}catch(e){return d;}};
 const card=(n,t)=>{const x=n[A.LANG];return `<article class="ncard${n.img?' has-img':''}" data-r="${n.r}">${n.img?`<a class="n-img" href="${n.u}" target="_blank" rel="noopener"><img src="${n.img}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"></a>`:''}<div class="nm"><span class="tag${n.r==='me'?' me':''}">${t.cat[n.c]}</span><span>${fd(n.d)}</span></div><h3>${x[0]}</h3><p>${x[1]}</p><div class="nm"><span>${t.src}: ${n.s}</span><a href="${n.u}" target="_blank" rel="noopener">${t.read}</a></div></article>`;};
