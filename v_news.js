@@ -1,7 +1,16 @@
 /* ===== NEWS ===== */
 (function(A){
-// r: me = Saudi / Arab region, w = world. Updated: 31 Dec 2026
+// r: me = Saudi / Arab region, w = world. Updated: 1 Jan 2027
 const N=[
+ {img:'https://thedefensepost.com/wp-content/uploads/2026/12/znpp-power.jpg',d:'2026-12-31',r:'w',c:'safe',u:'https://thedefensepost.com/2026/12/31/ukraine-zaporizhzhia-nuclear-plant-power/',
+  ar:['زابوريجيا تفقد الكهرباء الخارجية مرتين في يوم واحد','انقطعت التغذية الكهربائية الخارجية عن محطة زابوريجيا مرتين في 30 ديسمبر، واعتمدت أنظمة السلامة على مولدات الديزل الاحتياطية. المفاعلات الستة متوقفة لكنها تحتاج الكهرباء للتبريد، والوكالة الدولية للطاقة الذرية أحصت 30 انقطاعًا كاملًا منذ بدء الحرب.'],
+  en:['Zaporizhzhia loses off-site power twice in one day','The Zaporizhzhia plant lost all external power twice on 30 December and relied on emergency diesel generators for safety systems. Its six reactors are shut down but still need power for cooling; the IAEA counts 30 such losses since the war began.'],s:'The Defense Post'},
+ {img:'https://world-nuclear-news.org/images/articles/swisstunnel_730_ukraine_38244.jpg',d:'2026-12-30',r:'w',c:'waste',u:'https://world-nuclear-news.org/articles/ukraine-moving-ahead-with-deep-geological-repository-planning',
+  ar:['أوكرانيا تحدد ثلاثة مواقع مرشحة لمستودع جيولوجي عميق','حددت أوكرانيا ثلاثة مواقع محتملة قرب منطقة تشيرنوبل لمستودع جيولوجي عميق للنفايات المشعة عالية ومتوسطة المستوى، ووقّعت مذكرة تفاهم مع الهيئة السويسرية المختصة بالتخلص من النفايات المشعة لتبادل الخبرات.'],
+  en:['Ukraine shortlists three sites for a deep geological repository','Ukraine has identified three candidate areas near the Chornobyl zone for a deep repository for high- and intermediate-level waste, and signed a cooperation memorandum with Switzerland\'s waste disposal agency.'],s:'World Nuclear News'},
+ {img:'https://world-nuclear-news.org/images/articles/CutawayofEC6(AtkinsRealis)_70320.jpg',d:'2026-12-30',r:'w',c:'industry',u:'https://world-nuclear-news.org/articles/candu-exports-would-be-worth-billions-for-canada-study-finds',
+  ar:['دراسة: تصدير مفاعلات كاندو يضيف مليارات لاقتصاد كندا','قدّرت دراسة أُعدّت لصالح شركة AtkinsRéalis أن تصدير محطة من وحدتين بتصميم EC6 قد يضيف نحو 33.8 مليار دولار كندي إلى الناتج المحلي الكندي، موزعة بين مرحلة البناء وعقود التشغيل.'],
+  en:['Study: Candu exports would be worth billions to Canada','A study for AtkinsRéalis estimates that exporting one twin-unit Enhanced Candu 6 plant would add about CAD33.8 billion to Canadian GDP across construction and decades of operation.'],s:'World Nuclear News'},
  {img:'https://media.almalnews.com/2026/12/large/29721759457430202612290351145114.jpg',d:'2026-12-29',r:'me',c:'energy',u:'https://almalnews.com/2157221/%D9%85%D8%B5%D8%B1-%D8%AA%D9%88%D9%82%D8%B9-%D9%84%D8%A3%D9%88%D9%84-%D9%85%D8%B1%D8%A9-%D9%85%D8%B0%D9%83%D8%B1%D8%A9-%D8%AA%D9%81%D8%A7%D9%87%D9%85-%D9%84%D8%A5%D9%86%D8%B4%D8%A7%D8%A1/',
   ar:['مصر وروساتوم تدرسان مجمعًا لتحلية مياه البحر قرب محطة الضبعة','وقّعت هيئة المحطات النووية المصرية وذراع البنية التحتية في روساتوم مذكرة تفاهم لدراسة مجمع لتحلية مياه البحر مرتبط ببنية محطة الضبعة النووية، يشمل دراسات فنية واقتصادية وبيئية وتوطين تصنيع المعدات وتدريب الكوادر.'],
   en:['Egypt and Rosatom to study desalination complex near El Dabaa','Egypt\'s Nuclear Power Plants Authority and Rosatom\'s infrastructure arm signed a memorandum to study a seawater desalination complex linked to the El Dabaa nuclear plant, covering feasibility studies, local manufacturing of equipment and staff training.'],s:'Al Mal News'},
@@ -113,26 +122,17 @@ const N=[
  {img:'https://world-nuclear-news.org/images/articles/ACP100(CNNC)_66891_61461.jpg',d:'2026-10-23',r:'w',c:'reactors',u:'https://world-nuclear-news.org/articles/hot-testing-of-chinese-smr-under-way',
   ar:['بدء الاختبارات الساخنة لمفاعل Linglong One الصغير','بدأت الصين الاختبارات الوظيفية الساخنة لمفاعل ACP100 الصغير المعياري، تمهيدًا لتحميل الوقود خلال العام القادم.'],
   en:['Hot tests begin for China’s Linglong One SMR','Hot functional tests started on the ACP100 small modular reactor, with fuel loading targeted within the coming year.'],s:'ANS Nuclear Newswire'},
- {img:'https://world-nuclear-news.org/images/articles/eldabaarpvlifted_730_28530.jpg',d:'2026-09-01',r:'me',c:'reactors',u:'https://world-nuclear-news.org/articles/reactor-vessel-installed-in-el-dabaas-second-unit',
-  ar:['مصر: تركيب وعاء ضغط المفاعل في الوحدة 2 بالضبعة','تتقدم محطة الضبعة (4 وحدات، 4.8 غيغاواط) مع روساتوم، وتم تركيب وعاء الضغط للوحدة الثانية في يوليو، ويُتوقع إنتاج أول كهرباء في 2028.'],
-  en:['Egypt: reactor vessel installed at El-Dabaa Unit 2','The four-unit, 4.8 GW El-Dabaa plant with Rosatom installed Unit 2’s pressure vessel in July; first power is expected in 2028.'],s:'MEED'},
- {d:'2026-09-01',r:'me',c:'energy',u:'https://guest.meed.com/gulf-nuclear-revival-takes-shape/',
-  ar:['الخليج: براكة تغطي ربع كهرباء الإمارات والبحرين تدرس المفاعلات الصغيرة','محطة براكة (5.6 غيغاواط) توفر نحو ربع كهرباء الإمارات، والسعودية تستهدف حتى 17 غيغاواط نووية بحلول 2040، والبحرين تدرس تقنيات المفاعلات الصغيرة المعيارية.'],
-  en:['Gulf: Barakah supplies a quarter of UAE power, Bahrain studies SMRs','The 5.6 GW Barakah plant supplies about a quarter of UAE electricity; Saudi Arabia targets up to 17 GW by 2040, and Bahrain is evaluating SMRs.'],s:'MEED'},
- {d:'2026-07-23',r:'me',c:'reactors',u:'https://guest.meed.com/saudi-arabia-and-us-sign-nuclear-energy-agreement/',
-  ar:['أول محطة نووية سعودية: خور دويهين نحو مرحلة الطرح','الموقع المختار لمحطة بقدرة 2.8 غيغاواط (مفاعلان بنحو 1.4 غيغاواط لكل منهما) يتجه نحو مرحلة الشراء، ضمن رؤية 2030.'],
-  en:['Saudi Arabia’s first plant: Khor Duwaiheen moves to procurement','The lead site for a planned 2.8 GW plant (two ~1.4 GW reactors) is moving towards procurement under Vision 2030.'],s:'MEED / IPS'}
 ];
 A.NEWS=N;
 const T={
  ar:{tag:'📰 الأخبار',title:['آخر ','الأخبار النووية'],sub:'أبرز الأخبار النووية: مفاعلات جديدة، سياسات، أبحاث، وأخبار السعودية والمنطقة، مع رابط المصدر لكل خبر.',
   all:'الكل',me:'🇸🇦 السعودية والمنطقة',w:'🌍 العالم',src:'المصدر',read:'اقرأ الخبر ←',
   cat:{reactors:'مفاعلات',energy:'طاقة',policy:'سياسات',safe:'ضمانات',waste:'نفايات',industry:'صناعة'},
-  note:'📌 نُحدِّث هذه الصفحة دوريًا. آخر تحديث: 31 ديسمبر 2026. الملخصات مكتوبة بأسلوبنا، والتفاصيل الكاملة في المصدر الأصلي.'},
+  note:'📌 نُحدِّث هذه الصفحة دوريًا. آخر تحديث: 1 يناير 2027. الملخصات مكتوبة بأسلوبنا، والتفاصيل الكاملة في المصدر الأصلي.'},
  en:{tag:'📰 News',title:['Latest ','Nuclear News'],sub:'Key nuclear developments: new reactors, policy, research, plus Saudi and regional news, each with a source link.',
   all:'All',me:'🇸🇦 Saudi & region',w:'🌍 World',src:'Source',read:'Read more →',
   cat:{reactors:'Reactors',energy:'Energy',policy:'Policy',safe:'Safeguards',waste:'Waste',industry:'Industry'},
-  note:'📌 This page is updated periodically. Last update: 31 December 2026. Summaries are our own; full details are in the original source.'}
+  note:'📌 This page is updated periodically. Last update: 1 January 2027. Summaries are our own; full details are in the original source.'}
 };
 const fd=d=>{try{return new Date(d+'T12:00:00').toLocaleDateString(A.LANG==='ar'?'ar-SA-u-ca-gregory-nu-latn':'en-GB',{day:'numeric',month:'long',year:'numeric'});}catch(e){return d;}};
 const card=(n,t)=>{const x=n[A.LANG];return `<article class="ncard${n.img?' has-img':''}" data-r="${n.r}">${n.img?`<a class="n-img" href="${n.u}" target="_blank" rel="noopener"><img src="${n.img}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"></a>`:''}<div class="nm"><span class="tag${n.r==='me'?' me':''}">${t.cat[n.c]}</span><span>${fd(n.d)}</span></div><h3>${x[0]}</h3><p>${x[1]}</p><div class="nm"><span>${t.src}: ${n.s}</span><a href="${n.u}" target="_blank" rel="noopener">${t.read}</a></div></article>`;};
