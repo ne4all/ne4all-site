@@ -1,7 +1,13 @@
 /* ===== NEWS ===== */
 (function(A){
-// r: me = Saudi / Arab region, w = world. Updated: 1 Jan 2027
+// r: me = Saudi / Arab region, w = world. Updated: 2 Jan 2027
 const N=[
+ {d:'2027-01-02',r:'me',c:'safe',u:'https://www.middleeasteye.net/live-blog/live-blog-update/us-israel-strikes-targeted-irans-fordow-nuclear-facility-report-says',
+  ar:['إيران تعلن استهداف منشأة فوردو للتخصيب','قالت منظمة الطاقة الذرية الإيرانية إن الولايات المتحدة وإسرائيل هاجمتا منشأة فوردو لتخصيب اليورانيوم دون أن تذكر حجم الأضرار، وأفادت الجهة الإيرانية المختصة بالأمان النووي بعدم وجود خطر تلوث إشعاعي على السكان.'],
+  en:['Iran says Fordow enrichment site was struck','Iran\'s Atomic Energy Organisation said the United States and Israel attacked the Fordow enrichment facility without detailing the damage, and its nuclear safety regulator reported no radiation contamination risk to residents.'],s:'Middle East Eye'},
+ {img:'https://ecdn.dhakatribune.net/contents/cache/images/1200x630x1xxxxx1x694528/uploads/media/2027/01/01/666cb3e3fe86c74472782991d15f3543-6b37c99117b04.png',d:'2027-01-01',r:'w',c:'reactors',u:'https://www.dhakatribune.com/bangladesh/power-energy/429312/rooppur-supplies-national-grid-uninterrupted-for',
+  ar:['روبور البنغلاديشية تغذي الشبكة 175 ساعة متواصلة','زودت الوحدة الأولى في محطة روبور الشبكة الوطنية بالكهرباء دون انقطاع بين 24 و31 ديسمبر ضمن اختبارات المرحلة الثالثة، ويُنتظر أن يبدأ التشغيل التجريبي مطلع يناير مع رفع القدرة تدريجيًا حتى 1200 ميغاواط خلال نحو عشرة أشهر.'],
+  en:['Bangladesh\'s Rooppur feeds the grid for 175 hours straight','Rooppur Unit 1 supplied the national grid without interruption from 24 to 31 December during third-phase testing. Trial operation is due to begin in early January, with power raised in steps to its full 1200 MW over about ten months.'],s:'Dhaka Tribune'},
  {img:'https://thedefensepost.com/wp-content/uploads/2026/12/znpp-power.jpg',d:'2026-12-31',r:'w',c:'safe',u:'https://thedefensepost.com/2026/12/31/ukraine-zaporizhzhia-nuclear-plant-power/',
   ar:['زابوريجيا تفقد الكهرباء الخارجية مرتين في يوم واحد','انقطعت التغذية الكهربائية الخارجية عن محطة زابوريجيا مرتين في 30 ديسمبر، واعتمدت أنظمة السلامة على مولدات الديزل الاحتياطية. المفاعلات الستة متوقفة لكنها تحتاج الكهرباء للتبريد، والوكالة الدولية للطاقة الذرية أحصت 30 انقطاعًا كاملًا منذ بدء الحرب.'],
   en:['Zaporizhzhia loses off-site power twice in one day','The Zaporizhzhia plant lost all external power twice on 30 December and relied on emergency diesel generators for safety systems. Its six reactors are shut down but still need power for cooling; the IAEA counts 30 such losses since the war began.'],s:'The Defense Post'},
@@ -113,12 +119,6 @@ const N=[
  {img:'https://world-nuclear-news.org/images/articles/rooppur_npp_730_rosatom_14957.jpg',d:'2026-10-12',r:'w',c:'reactors',u:'https://world-nuclear-news.org/articles/bangladeshs-rooppur-1-achieves-criticality',
   ar:['مفاعل روبور-1 في بنغلاديش يصل إلى الحرجية','وصل أول مفاعل في أول محطة نووية في بنغلاديش إلى حالة الحرجية، أي بدء التفاعل المتسلسل المستقر.'],
   en:['Bangladesh’s Rooppur-1 reaches criticality','The first unit of Bangladesh’s first nuclear plant reached criticality, a sustained chain reaction.'],s:'World Nuclear News'},
- {img:'https://world-nuclear-news.org/images/articles/Changjiang3(CNNC)_29250.jpg',d:'2026-10-08',r:'w',c:'reactors',u:'https://world-nuclear-news.org/articles/chinese-reactors-start-up-milestones',
-  ar:['الصين تتجاوز فرنسا في القدرة النووية','بعد ربط تيانوان-7 بالشبكة، وصلت القدرة النووية المركّبة في الصين إلى نحو 64 غيغاواط، متقدمة على فرنسا لأول مرة وخلف الولايات المتحدة فقط.'],
-  en:['China overtakes France in nuclear capacity','With Tianwan-7 on the grid, China’s installed nuclear capacity reached about 64 GWe, ahead of France for the first time and second only to the USA.'],s:'World Nuclear News'},
- {img:'https://world-nuclear-news.org/images/articles/ap1000s_vogtle_730_Georgia_power_11763.jpg',d:'2026-10-01',r:'w',c:'reactors',u:'https://world-nuclear-news.org/articles/usa-south-korea-targeting-six-ap1000-two-apr1400-units',
-  ar:['أمريكا وكوريا الجنوبية تستهدفان 8 مفاعلات كبيرة','يستهدف البلدان بناء ست وحدات AP1000 ووحدتين APR1400.'],
-  en:['USA and South Korea target eight large units','The two countries are targeting six AP1000 and two APR1400 units.'],s:'World Nuclear News'},
  {img:'https://world-nuclear-news.org/images/articles/ACP100(CNNC)_66891_61461.jpg',d:'2026-10-23',r:'w',c:'reactors',u:'https://world-nuclear-news.org/articles/hot-testing-of-chinese-smr-under-way',
   ar:['بدء الاختبارات الساخنة لمفاعل Linglong One الصغير','بدأت الصين الاختبارات الوظيفية الساخنة لمفاعل ACP100 الصغير المعياري، تمهيدًا لتحميل الوقود خلال العام القادم.'],
   en:['Hot tests begin for China’s Linglong One SMR','Hot functional tests started on the ACP100 small modular reactor, with fuel loading targeted within the coming year.'],s:'ANS Nuclear Newswire'},
@@ -128,11 +128,11 @@ const T={
  ar:{tag:'📰 الأخبار',title:['آخر ','الأخبار النووية'],sub:'أبرز الأخبار النووية: مفاعلات جديدة، سياسات، أبحاث، وأخبار السعودية والمنطقة، مع رابط المصدر لكل خبر.',
   all:'الكل',me:'🇸🇦 السعودية والمنطقة',w:'🌍 العالم',src:'المصدر',read:'اقرأ الخبر ←',
   cat:{reactors:'مفاعلات',energy:'طاقة',policy:'سياسات',safe:'ضمانات',waste:'نفايات',industry:'صناعة'},
-  note:'📌 نُحدِّث هذه الصفحة دوريًا. آخر تحديث: 1 يناير 2027. الملخصات مكتوبة بأسلوبنا، والتفاصيل الكاملة في المصدر الأصلي.'},
+  note:'📌 نُحدِّث هذه الصفحة دوريًا. آخر تحديث: 2 يناير 2027. الملخصات مكتوبة بأسلوبنا، والتفاصيل الكاملة في المصدر الأصلي.'},
  en:{tag:'📰 News',title:['Latest ','Nuclear News'],sub:'Key nuclear developments: new reactors, policy, research, plus Saudi and regional news, each with a source link.',
   all:'All',me:'🇸🇦 Saudi & region',w:'🌍 World',src:'Source',read:'Read more →',
   cat:{reactors:'Reactors',energy:'Energy',policy:'Policy',safe:'Safeguards',waste:'Waste',industry:'Industry'},
-  note:'📌 This page is updated periodically. Last update: 1 January 2027. Summaries are our own; full details are in the original source.'}
+  note:'📌 This page is updated periodically. Last update: 2 January 2027. Summaries are our own; full details are in the original source.'}
 };
 const fd=d=>{try{return new Date(d+'T12:00:00').toLocaleDateString(A.LANG==='ar'?'ar-SA-u-ca-gregory-nu-latn':'en-GB',{day:'numeric',month:'long',year:'numeric'});}catch(e){return d;}};
 const card=(n,t)=>{const x=n[A.LANG];return `<article class="ncard${n.img?' has-img':''}" data-r="${n.r}">${n.img?`<a class="n-img" href="${n.u}" target="_blank" rel="noopener"><img src="${n.img}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"></a>`:''}<div class="nm"><span class="tag${n.r==='me'?' me':''}">${t.cat[n.c]}</span><span>${fd(n.d)}</span></div><h3>${x[0]}</h3><p>${x[1]}</p><div class="nm"><span>${t.src}: ${n.s}</span><a href="${n.u}" target="_blank" rel="noopener">${t.read}</a></div></article>`;};
